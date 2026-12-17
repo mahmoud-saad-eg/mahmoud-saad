@@ -269,6 +269,8 @@
     footEl.innerHTML = '<b>Prepared by Mahmoud Saad</b><br>المصدر: <span class="src">' + esc(cur.src) + '</span><br>' +
       'الأسئلة منقولة زي ما هي من ملفات الدكتور، والموقع شغّال أوفلاين بعد أول تحميل.';
     var s = st[cur.key];
+    var qBox = $("#q");
+    if (qBox && qBox.value !== (s.q || "")) qBox.value = s.q || "";
     $("#shuffle").setAttribute("aria-pressed", String(s.shuffle));
     $("#marksOnly").setAttribute("aria-pressed", String(s.marksOnly));
     render();
