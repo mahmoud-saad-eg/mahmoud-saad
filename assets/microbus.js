@@ -79,7 +79,7 @@
   /* ---------------- state ---------------- */
   var G = {
     running: false, t: 0, dist: 0, speed: 250, money: 0, pax: 0, totalPax: 0,
-    lane: 1, x: 0, tx: 0, tilt: 0, lives: LIVES, objs: [], spawnT: 0.6,
+    lane: 1, x: 0, tx: 0, tilt: 0, lives: LIVES, objs: [], spawnT: 1.5,
     shake: 0, flash: 0, gold: 0, last: 0, raf: 0, best: 0
   };
 
@@ -139,7 +139,7 @@
     G.spawnT -= dt;
     if (G.spawnT <= 0) {
       spawn();
-      var base = Math.max(0.40, 0.84 - G.t * 0.012);
+      var base = Math.max(0.40, 0.94 - G.t * 0.013);
       G.spawnT = base * (0.82 + Math.random() * 0.45);
     }
 
@@ -157,8 +157,9 @@
                  o.type === "hole" ? geo.laneW * 0.6 : pw * 0.9;
         var oh = o.type === "pax" ? pw * 0.62 : o.type === "bump" ? 16 :
                  o.type === "hole" ? 26 : ph * 0.9;
-        var hitY = Math.abs(o.y - py) < (ph / 2 + oh / 2) * 0.72;
-        var hitX = Math.abs(ox - G.x) < (pw / 2 + ow / 2) * 0.62;
+        var pax = o.type === "pax";
+        var hitY = Math.abs(o.y - py) < (ph / 2 + oh / 2) * (pax ? 0.9 : 0.86);
+        var hitX = Math.abs(ox - G.x) < (pw / 2 + ow / 2) * (pax ? 0.82 : 0.74);
 
         if (hitY && hitX) {
           if (o.type === "pax") {
@@ -516,7 +517,7 @@
     resize();
     G.running = true;
     G.t = 0; G.dist = 0; G.speed = 250; G.money = 0; G.pax = 0; G.totalPax = 0;
-    G.lives = LIVES; G.objs = []; G.spawnT = 0.55; G.shake = 0; G.flash = 0; G.gold = 0;
+    G.lives = LIVES; G.objs = []; G.spawnT = 1.5; G.shake = 0; G.flash = 0; G.gold = 0;
     G.lane = 1; G.x = laneX(1); G.tx = G.x; G.tilt = 0;
     hudCache.money = hudCache.dist = hudCache.lives = hudCache.pax = -1;
     $("ovStart").hidden = true;
