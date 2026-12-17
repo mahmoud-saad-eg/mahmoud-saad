@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك أسئلة الهندسة الطبية — Mahmoud Saad</title>
+<meta name="description" content="بنك أسئلة الهندسة الطبية لـ Mahmoud Saad: 157 سؤال في الاختيار من متعدد، صح أو خطأ، أكمل الفراغ، والمقالي — مع بحث وتصفية ووضع تدريب.">
+<meta name="author" content="Mahmoud Saad">
+<meta name="theme-color" content="#fbf9f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231c1a17'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fbf9f4' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+/* ---------- Biomedical Engineering Question Bank — "study manual" look ---------- */
+:root{
+  --paper:#fbf9f4; --paper2:#f4f1e8; --card:#ffffff; --ink:#1c1a17; --ink2:#3c3830;
+  --muted:#6f6a5e; --rule:#e2ddd2; --rule2:#d3ccbd;
+  --terracotta:#b4552d; --ochre:#8a6d1f; --green:#2f6b4f; --red:#a62b2b;
+  --c-mcq:#3f5e8c; --c-tf:#6b4f92; --c-fill:#8a6d1f; --c-essay:#2f6b4f;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0 0 36px;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100vh;
+  border-top:4px solid var(--terracotta);
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(251,249,244,.96);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--rule)}
+.hrow{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto;padding:9px 16px}
+.hlogo{width:27px;height:27px;border-radius:3px;background:var(--ink);color:var(--paper);
+  font-family:var(--serif);font-size:.95rem;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.htitle{font-family:var(--serif);font-size:.9rem;font-weight:700;line-height:1.25}
+.hsub{font-family:var(--mono);font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);line-height:1.3;margin-top:1px}
+.hstat{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:.68rem;white-space:nowrap}
+.pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;padding:2px 6px;border-radius:3px;
+  border:1px solid var(--rule2);color:var(--muted);background:var(--paper2)}
+.pill.ok{color:var(--green);border-color:#bcd6c6;background:#eef6f0}
+.pill.bad{color:var(--red);border-color:#e2c3c3;background:#fbeeee}
+.prog{height:3px;background:var(--rule);overflow:hidden;border-radius:0}
+.prog>i{display:block;height:100%;width:0;background:var(--green);transition:width .3s ease}
+/* ---------- hero ---------- */
+.hero{padding:26px 0 0}
+.kicker{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--terracotta);margin-bottom:8px}
+.hero h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}
+.hero .en{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--ink2);margin:0}
+.hero .by{font-size:.78rem;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.hero .by b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;background:var(--card)}
+.stat{padding:9px 8px 8px;border-inline-start:1px solid var(--rule);text-align:center}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.1;font-weight:700}
+.stat span{display:block;font-size:.62rem;line-height:1.25;color:var(--muted);margin-top:3px}
+/* ---------- controls ---------- */
+.tools{margin:18px 0 4px;display:flex;flex-direction:column;gap:10px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--rule2);
+  border-radius:4px;padding:9px 11px}
+.search:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(28,26,23,.07)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--ink);
+  font-family:var(--sans);font-size:.92rem}
+.search input::placeholder{color:#a29b8b}
+.search .ic{display:flex;align-items:center;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{flex:0 0 auto;padding:6px 10px;border-radius:3px;font-family:var(--sans);font-size:.76rem;font-weight:600;
+  cursor:pointer;background:var(--card);border:1px solid var(--rule2);color:var(--ink2);transition:.12s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.row2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:.76rem;font-weight:600;
+  cursor:pointer;border-radius:3px;padding:6px 10px;background:var(--card);border:1px solid var(--rule2);
+  color:var(--ink2);transition:.12s}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ochre);border-color:var(--ochre);color:#fff}
+.btn.ghost{background:none;border-style:dashed;color:var(--muted)}
+.count{margin-inline-start:auto;font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+.note{font-size:.75rem;line-height:1.6;color:#6b5518;background:#fdf7e6;border:1px solid #ecdfb8;
+  border-inline-start:3px solid var(--ochre);border-radius:3px;padding:9px 11px;margin:2px 0 0}
+/* ---------- cards ---------- */
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-inline-start:3px solid var(--rule2);
+  border-radius:4px;padding:12px 13px 11px}
+.card[data-id^="m"]{border-inline-start-color:var(--c-mcq)}
+.card[data-id^="t"]{border-inline-start-color:var(--c-tf)}
+.card[data-id^="f"]{border-inline-start-color:var(--c-fill)}
+.card[data-id^="e"]{border-inline-start-color:var(--c-essay)}
+.card.marked{border-color:#d8b96a;border-inline-start-color:var(--ochre);background:#fffdf5}
+.chead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.badge{font-family:var(--mono);font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 5px;border-radius:2px;border:1px solid currentColor}
+.badge.mcq{color:var(--c-mcq);background:#eef2f8}
+.badge.tf{color:var(--c-tf);background:#f2eefa}
+.badge.fill{color:var(--c-fill);background:#fbf5e4}
+.badge.essay{color:var(--c-essay);background:#ecf5f0}
+.qn{font-family:var(--mono);font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.star{margin-inline-start:auto;background:none;border:0;cursor:pointer;font-size:1rem;line-height:1;
+  color:#c2bbaa;padding:1px 3px;border-radius:3px}
+.star:hover{color:var(--ochre)}
+.star[aria-pressed="true"]{color:var(--ochre)}
+.qtext{font-family:var(--serif);font-size:1rem;line-height:1.5;margin:0 0 10px;direction:ltr;text-align:start;
+  color:var(--ink);word-break:break-word}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:start;cursor:pointer;
+  font-family:var(--sans);font-size:.85rem;line-height:1.45;color:var(--ink2);background:var(--paper);
+  border:1px solid var(--rule);border-radius:3px;padding:8px 9px;transition:.1s;direction:ltr}
+.opt:hover{border-color:var(--ink);background:#fff}
+.opt .k{flex:0 0 auto;font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--muted);
+  width:1.25em;text-align:center;line-height:1.5;border:1px solid var(--rule2);border-radius:2px}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:#f0ece1;color:var(--ink)}
+.opt[aria-pressed="true"] .k{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt.correct{border-color:var(--green);background:#eef6f0;color:#1d4735}
+.opt.correct .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:#fbeeee;color:#5e1a1a}
+.opt.wrong .k{background:var(--red);color:#fff;border-color:var(--red)}
+.tfrow{display:flex;gap:7px}
+.tfbtn{flex:1;padding:9px;border-radius:3px;font-family:var(--sans);font-weight:700;font-size:.86rem;
+  cursor:pointer;background:var(--paper);border:1px solid var(--rule2);color:var(--ink2);transition:.1s}
+.tfbtn:hover{border-color:var(--ink)}
+.tfbtn.correct{border-color:var(--green);background:#eef6f0;color:#1d4735}
+.tfbtn.wrong{border-color:var(--red);background:#fbeeee;color:#5e1a1a}
+.verdict{margin-top:8px;font-size:.76rem;line-height:1.5}
+.verdict b{font-weight:700}
+.verdict .en{font-family:var(--mono);font-size:.68rem;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.verdict .en2{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+.verdict.ok{color:var(--green)}
+.verdict.no{color:var(--red)}
+.answer{margin-top:10px;padding-top:9px;border-top:1px dashed var(--rule2);font-size:.87rem;color:var(--ink2)}
+.answer .lbl{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--c-essay);margin-bottom:5px}
+.answer ol,.answer ul{margin:0;padding-inline-start:20px;direction:ltr}
+.answer li{margin:3px 0}
+.answer p{margin:3px 0}
+.reveal{width:100%;margin-top:2px;padding:9px;border-radius:3px;cursor:pointer;font-family:var(--sans);
+  font-size:.78rem;font-weight:700;color:var(--terracotta);background:#fdf4ee;border:1px solid #e6c3ae}
+.reveal:hover{background:#fbeade;border-color:var(--terracotta)}
+.blank{font-size:.87rem;color:var(--ink);background:var(--paper2);border:1px solid var(--rule);
+  border-radius:3px;padding:9px 11px;direction:ltr}
+.more{width:100%;margin-top:12px;padding:11px;border-radius:3px;cursor:pointer;font-family:var(--sans);
+  font-size:.8rem;font-weight:600;background:none;border:1px dashed var(--rule2);color:var(--ink2)}
+.more:hover{border-color:var(--ink);color:var(--ink)}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:.88rem}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);text-align:center;
+  color:var(--muted);font-size:.72rem;line-height:1.8}
+footer b{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+/* ---------- grading ---------- */
+.flagdot{font-size:.72rem;line-height:1;color:var(--terracotta);cursor:help}
+.expl{margin-top:8px;font-size:.8rem;line-height:1.6;color:var(--ink2);background:var(--paper2);
+  border:1px solid var(--rule);border-inline-start:3px solid var(--c-mcq);border-radius:3px;padding:8px 10px;
+  direction:ltr;text-align:left}
+.expl .lbl{direction:rtl;display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.flag{margin-top:8px;font-size:.75rem;line-height:1.55;color:#7a3a12;background:#fdf2e9;border:1px solid #e8c7ab;
+  border-inline-start:3px solid var(--terracotta);border-radius:3px;padding:8px 10px;direction:ltr;text-align:left}
+.flag b{direction:rtl;text-align:right;display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin-bottom:3px}
+.blankfill{font-size:.88rem;line-height:1.75;color:var(--ink);background:var(--paper2);border:1px solid var(--rule);
+  border-radius:3px;padding:9px 11px;direction:ltr;text-align:start}
+.blankfill .gap{display:inline-block;min-width:72px;padding:0 3px;border-bottom:2px solid var(--c-fill);color:var(--c-fill);
+  font-family:var(--mono);font-size:.78rem;text-align:center}
+.blankfill .gap.filled{color:var(--green);border-bottom-color:var(--green);font-family:var(--sans);font-weight:600;
+  font-size:.85rem;background:#eef6f0;border-radius:2px}
+.selfrow{display:flex;gap:7px;margin-top:9px}
+.selfbtn{flex:1;padding:8px 6px;border-radius:3px;font-family:var(--sans);font-size:.76rem;font-weight:700;cursor:pointer;
+  background:var(--paper);border:1px solid var(--rule2);color:var(--ink2)}
+.selfbtn:hover{border-color:var(--ink)}
+.selfbtn[aria-pressed="true"].yes{border-color:var(--green);background:#eef6f0;color:#1d4735}
+.selfbtn[aria-pressed="true"].nope{border-color:var(--red);background:#fbeeee;color:#5e1a1a}
+@media (min-width:560px){
+  .hero h1{font-size:2.05rem}
+  .qtext{font-size:1.05rem}
+  .opt{font-size:.9rem}
+  .stat b{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div class="hlogo" aria-hidden="true">B</div>
+    <div>
+      <div class="htitle">بنك أسئلة الهندسة الطبية</div>
+      <div class="hsub">Mahmoud Saad · 157 Q · بيتصحح</div>
+    </div>
+    <div class="hstat">
+      <span class="pill ok" id="okCount">صح 0</span>
+      <span class="pill bad" id="badCount">غلط 0</span>
+    </div>
+  </div>
+  <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Question Bank · Biomedical Engineering</div>
+    <h1>بنك أسئلة الهندسة الطبية</h1>
+    <p class="en">Biomedical Engineering — Comprehensive Question Bank</p>
+    <div class="by">إعداد <b>Mahmoud Saad</b> &nbsp;·&nbsp; 4 أجزاء &nbsp;·&nbsp; 157 سؤال</div>
+    <div class="stats">
+      <div class="stat"><b>120</b><span>اختيار من متعدد</span></div>
+      <div class="stat"><b>15</b><span>صح أو خطأ</span></div>
+      <div class="stat"><b>12</b><span>أكمل الفراغ</span></div>
+      <div class="stat"><b>10</b><span>مقالي</span></div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <label class="search">
+      <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <input id="q" type="search" placeholder="ابحث في الأسئلة… (مثال: ultrasound)" autocomplete="off" aria-label="بحث في الأسئلة">
+    </label>
+
+    <div class="chips" role="group" aria-label="تصفية حسب الجزء">
+      <button class="chip" data-part="all" aria-pressed="true">الكل (157)</button>
+      <button class="chip" data-part="mcq" aria-pressed="false">اختيار من متعدد (120)</button>
+      <button class="chip" data-part="tf" aria-pressed="false">صح أو خطأ (15)</button>
+      <button class="chip" data-part="fill" aria-pressed="false">أكمل الفراغ (12)</button>
+      <button class="chip" data-part="essay" aria-pressed="false">مقالي (10)</button>
+    </div>
+
+    <div class="row2">
+      <button class="btn" id="shuffle" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span id="shuffleLbl">خلط</span></button>
+      <button class="btn" id="marksOnly" aria-pressed="false">★ المراجعة</button>
+      <button class="btn ghost" id="reset">تصفير</button>
+      <span class="count" id="count"></span>
+    </div>
+
+    <p class="note" id="mcqNote">مفتاح إجابات «الاختيار من متعدد» و«أكمل الفراغ» مش موجود في الـPDF الأصلي، فالإجابات اللي هنا محلولة من المادة نفسها (الأشعة، الموجات فوق الصوتية، الـECG، أجهزة الإنعاش…) ومش منقولة من مفتاح الدكتور، وكل إجابة معاها سطر تفسير. الأسئلة اللي فيها لبس في الصياغة معلَّمة بـ<b>⚠</b>. لو مفتاح المحاضرة مختلف في سؤال، اتبعه.</p>
+  </div>
+
+  <div class="list" id="list"></div>
+  <button class="more" id="more" hidden></button>
+
+  <footer>
+    <b>Prepared by Mahmoud Saad</b><br>
+    كل الأسئلة منقولة من ملف <b style="text-transform:none;letter-spacing:0">Biomedical Engineering Question Bank</b>
+    (PDF، 23 صفحة) من غير أي إضافة أو تعديل في نص الأسئلة. الإجابات والتفسيرات محلولة من المادة، مش من مفتاح المحاضر. المصدر الأصلي: eng oufaa.<br>
+    صفحة واحدة شغّالة أوفلاين — تقدر تحفظها على الموبايل أو تضيفها للشاشة الرئيسية.
+  </footer>
+</main>
+
+<script>
+var DATA = {"mcq":[{"n":1,"q":"Which of the following is the oldest and most common form of medical imaging?","opts":[["A","Computed Tomography (CT)"],["B","X-ray"],["C","Magnetic Resonance Imaging (MRI)"],["D","Ultrasound"]],"a":"B","x":"X-rays were discovered in 1895 and remain the oldest and most widely used imaging method; CT, MRI and ultrasound all came later."},{"n":2,"q":"When the X-ray beam passes through the body and falls on the film or a special plate, it casts:","opts":[["A","A three-dimensional image"],["B","Bright light"],["C","A type of shadow"],["D","A magnetic signal"]],"a":"C","x":"X-rays pass through the body and are absorbed by dense parts, so the beam leaves a shadow pattern on the film or detector."},{"n":3,"q":"How do dense tissues like bone appear on an X-ray film?","opts":[["A","Darker"],["B","White"],["C","Transparent"],["D","Gray"]],"a":"B","x":"Dense bone absorbs most of the X-rays, so fewer reach the film and it stays unexposed (white/light) there."},{"n":4,"q":"What is the purpose of using a 'Contrast Agent' in an X-ray examination?","opts":[["A","To reduce the amount of radiation reaching the patient"],["B","To cool the X-ray tube"],["C","To anesthetize the patient"],["D","To highlight parts of the body and make them appear clearer"]],"a":"D","x":"A contrast agent (barium, iodine) absorbs X-rays more than soft tissue, so the organ or vessel shows up clearly."},{"n":5,"q":"Which of the following conditions is commonly diagnosed or monitored using an X-ray?","opts":[["A","Brittle hair and nails"],["B","Chronic high blood pressure"],["C","Artery blockages"],["D","Chemical changes in the blood"]],"a":"C","x":"X-ray angiography with contrast shows narrowed or blocked arteries; the other three are not X-ray findings.","flag":"The material lists fractures, cancer and abdominal pain as X-ray uses, not artery blockages. C (artery blockages) is chosen because angiography is X-ray based; it is the best of the four, not a line from the material."},{"n":6,"q":"Which of the following is NOT listed among the diagnostic uses of X-rays in the content?","opts":[["A","Abdominal pain"],["B","Chemical reactions in cells"],["C","Bone fractures"],["D","Cancer"]],"a":"B","x":"The material lists fractures, cancer and abdominal pain as X-ray uses; chemical reactions inside cells are not an X-ray finding."},{"n":7,"q":"What constitutes the 'heart' of the X-ray machine and sits inside a glass vacuum tube?","opts":[["A","High Frequency Generator"],["B","A pair of electrodes (Cathode and Anode)"],["C","Collimator"],["D","Oil cooling system"]],"a":"B","x":"The tube holds the cathode and anode pair inside a glass vacuum envelope; together they are the heart of the machine."},{"n":8,"q":"What is the function of the Cathode in an X-ray tube?","opts":[["A","Receiving X-rays"],["B","Directing the X-ray beam"],["C","It is a heated filament that releases electrons (thermionic emission)"],["D","Absorbing excess electron energy"]],"a":"C","x":"The cathode is a heated tungsten filament; heating it boils off electrons (thermionic emission) that are then accelerated to the anode."},{"n":9,"q":"What material is the positively charged flat disc (Anode) made of?","opts":[["A","Lead"],["B","Copper"],["C","Tungsten"],["D","Glass"]],"a":"C","x":"The anode is a flat tungsten disc because tungsten has a high melting point and a high atomic number."},{"n":10,"q":"What happens when a fast-moving electron strikes a tungsten atom in the X-ray tube?","opts":[["A","The tungsten atom completely disintegrates"],["B","An electron is ejected from one of the atom's lower orbits"],["C","The electron's energy is converted only into heat"],["D","The charge of the atom's nucleus changes"]],"a":"B","x":"The fast electron knocks an electron out of a lower (inner) orbit of the tungsten atom, leaving a vacancy."},{"n":11,"q":"How is a high-energy X-ray photon released?","opts":[["A","By the vibration of the tungsten atom's nucleus"],["B","When an electron in a higher orbit leaves the lower energy level"],["C","By the transition of an electron from a higher orbit to a lower orbit in the atom"],["D","By the fast electron hitting the tube envelope"]],"a":"C","x":"An outer electron drops into that vacancy and gives up the energy difference as an X-ray photon."},{"n":12,"q":"From the preparation instructions for an X-ray exam, the patient is required to wear a hospital gown and:","opts":[["A","Eat a high-fat meal"],["B","Perform light exercises"],["C","Remove all jewelry and metal objects"],["D","Drink large amounts of cold water"]],"a":"C","x":"Metal objects block X-rays and create artifacts, so jewelry and metal are removed and the patient wears a gown."},{"n":13,"q":"The contrast agent can be administered to the patient using all the following methods EXCEPT:","opts":[["A","Oral administration"],["B","As an enema"],["C","Inhalation"],["D","Via a catheter (thin tube)"]],"a":"C","x":"Contrast is given orally, rectally (enema) or through a catheter; it is not inhaled."},{"n":14,"q":"Which main component of the X-ray machine allows the radiographer to control the current and voltage of the X-ray tube to adjust quantity and quality?","opts":[["A","High Frequency Generator"],["B","X-ray Tube"],["C","Grid"],["D","Operating Console"]],"a":"D","x":"The operating console is the control panel where the radiographer sets kVp (quality) and mA (quantity) and exposure time."},{"n":15,"q":"What is the unit of measurement for 'Radiation Quantity'?","opts":[["A","Kilovolt Peak (kVp)"],["B","Milliampere (mA)"],["C","Milli-Roentgen (mR) or mR/mAs"],["D","Second (s)"]],"a":"C","x":"Radiation quantity is measured in milli-Roentgen (mR) or mR/mAs, as the material states."},{"n":16,"q":"Why is the 'High Frequency Generator' preferred in X-ray machines?","opts":[["A","Because it operates in three phases and gives greater voltage ripple"],["B","Because it only allows control of exposure time"],["C","Because it operates in a single phase and gives less voltage ripple"],["D","Because it is designed to be static and large in size"]],"a":"C","x":"The high-frequency generator is preferred because it produces a much smoother, nearly constant voltage with less ripple than older generators.","flag":"The wording is loose. A high-frequency generator is not really 'single phase'; C is chosen because 'less voltage ripple' is the actual reason it is preferred, and A states 'greater ripple'."},{"n":17,"q":"Which of the following parts is considered an internal component of the X-ray tube?","opts":[["A","Cathode"],["B","Protective Housing"],["C","Tube Support"],["D","Glass or Metal Envelope"]],"a":"A","x":"The internal parts of the tube are the cathode and anode; housing, support and envelope are outside parts."},{"n":18,"q":"What is the function of the 'Collimator'?","opts":[["A","Storing energy to power the tube"],["B","Collecting scattered X-rays"],["C","Minimizing the field of view and avoiding unnecessary exposure using lead plates"],["D","Displaying patient data"]],"a":"C","x":"The collimator uses lead plates to narrow the beam to the area of interest, cutting unnecessary exposure."},{"n":19,"q":"What is the material of the 'Grid' strips, and what is its primary function?","opts":[["A","Glass, used to increase contrast"],["B","Steel, used to absorb electrons"],["C","Lead strips, used to eliminate scattered radiation (Scattered Radiation)"],["D","Tungsten, used to generate X-rays"]],"a":"C","x":"The grid is a set of lead strips that absorbs scattered radiation before it reaches the film, improving contrast."},{"n":20,"q":"How is the shadow formed on the Film to create the X-ray image?","opts":[["A","The film stays completely black when X-rays interact with it"],["B","The film turns black where X-rays interact with it and stays white where they are absorbed"],["C","The film turns white when X-rays interact with it"],["D","The image is magnetically encoded on the film"]],"a":"B","x":"X-rays blacken the film where they reach it; where bone absorbs them the film stays white, so the image is a shadow pattern."},{"n":22,"q":"…………… is a medical imaging technique that uses high frequency sound waves and their echoes.","opts":[["A","Ultrasound"],["B","X-Ray"],["C","Angio"],["D","MRI"]],"a":"A","x":"Ultrasound images with high-frequency sound waves and their echoes, not with radiation or magnetic fields."},{"n":23,"q":"Ultrasound Parts include all the following except:","opts":[["A","Transducer probe"],["B","Central processing unit (CPU)"],["C","Transducer pulse controls"],["D","X-ray tube"]],"a":"D","x":"An ultrasound machine has a probe, a CPU and pulse controls; an X-ray tube belongs to X-ray machines."},{"n":24,"q":"The electrical signal passes between the atria and ventricles through a group of cells called the:","opts":[["A","(SA) node"],["B","(AV) node"],["C","Heart fiber"],["D","Atria"]],"a":"B","x":"The AV node is the relay station that carries the impulse from the atria to the ventricles."},{"n":25,"q":"The transducer probe makes the sound waves and receives the echoes. It generates and receives sound waves using a principle called the:","opts":[["A","Piezo resistive"],["B","Piezo electric"],["C","Piezo magnetic"],["D","Piezo electronic"]],"a":"B","x":"The piezoelectric effect lets the crystal change shape when a voltage is applied and produce a voltage when it is squeezed."},{"n":26,"q":"……………………. is a conductive pad in contact with the body that makes an electrical circuit with the ECG.","opts":[["A","Rubber"],["B","Earth"],["C","Electrode"],["D","Strap"]],"a":"C","x":"The electrode is the conductive pad on the skin that closes the circuit with the ECG machine."},{"n":27,"q":"Ultrasound can be very useful in all of the following except:","opts":[["A","Obstetrics and Gynecology"],["B","Cardiology"],["C","Bone fracture"],["D","Urology"]],"a":"C","x":"Sound is blocked by bone, so ultrasound is poor for fractures; it is routine in obstetrics, cardiology and urology."},{"n":28,"q":"The most common electrode used for an ECG machine is the ……………. electrode because it is stable when exposed to biological tissue.","opts":[["A","Fe FeCl"],["B","Na NaCl"],["C","Si SiCl"],["D","Ag AgCl"]],"a":"D","x":"Silver/silver chloride (Ag/AgCl) electrodes are stable, low-noise and barely polarise against living tissue."},{"n":29,"q":"Using A-mode, a single transducer scans a line through the body to detect only:","opts":[["A","2D view"],["B","3D view"],["C","4D view"],["D","Depth"]],"a":"D","x":"A-mode shows a single line of echoes, so it measures depth (distance) of reflecting surfaces only."},{"n":30,"q":"Electrocardiographs record small voltages of about …………………… that appear on the skin as a result of cardiac activity.","opts":[["A","(1 mV)"],["B","(1 V)"],["C","(1 kV)"],["D","(10 V)"]],"a":"A","x":"The ECG signal on the skin is about 1 mV, which is why a high-gain amplifier is needed."},{"n":31,"q":"All of that are types of ultrasound probes except:","opts":[["A","Linear"],["B","Convex"],["C","Concave"],["D","Phased array"]],"a":"C","x":"The standard probe shapes are linear, convex and phased array; concave is not one of them."},{"n":32,"q":"The leads used in an ECG machine can be divided into all of the following except:","opts":[["A","Limb leads"],["B","Augmented limb leads"],["C","Chest Leads"],["D","Head lead"]],"a":"D","x":"ECG leads are limb leads, augmented limb leads and chest leads; there is no head lead."},{"n":33,"q":"Ultrasound frequencies in diagnostic radiology range from:","opts":[["A","(2-15 Hz)"],["B","(2-15 MHz)"],["C","(2-15 kHz)"],["D","(20-30 MHz)"]],"a":"B","x":"Diagnostic ultrasound uses roughly 2-15 MHz; higher frequencies give better resolution but less penetration."},{"n":34,"q":"The ECG has a total of:","opts":[["A","(10–lead)"],["B","(12–lead)"],["C","(4–lead)"],["D","(7–lead)"]],"a":"B","x":"A standard ECG records 12 leads (3 limb, 3 augmented, 6 chest)."},{"n":35,"q":"X-ray exams can be used to view, monitor, or diagnose:","opts":[["A","Bone fractures"],["B","Cancer"],["C","Abdominal pain"],["D","All"]],"a":"D","x":"X-ray exams are used for fractures, cancer and abdominal pain, so all of the listed uses apply."},{"n":36,"q":"When an ECG machine is poorly grounded or not equipped to filter out this interference, you can get a thick looking ECG line:","opts":[["A","AC interference"],["B","Muscle Tremor"],["C","Motion artifact"],["D","Other bio signal noise"]],"a":"A","x":"Poor grounding lets 50/60 Hz mains interference in, and the baseline thickens with that AC noise."},{"n":37,"q":"X-ray Tube has a positive component called:","opts":[["A","Cathode"],["B","Grid"],["C","Collimator"],["D","Anode"]],"a":"D","x":"The anode is the positive electrode; the cathode is the negative one."},{"n":38,"q":"…………………………… is a noninvasive method for monitoring a person's oxygen saturation.","opts":[["A","ESU"],["B","EEG"],["C","ECG"],["D","SPO2"]],"a":"D","x":"SpO2 (pulse oximetry) measures oxygen saturation non-invasively with red and infrared light."},{"n":39,"q":"Suction machine components arranged from the direction of the patient:","opts":[["A","Bacterial filter - Motor - Bottle"],["B","Bottle - Bacterial filter - Motor"],["C","Bacterial filter - Bottle - Motor"],["D","Bottle - Motor - Bacterial filter"]],"a":"B","x":"From the patient the path is collection bottle, then bacterial filter, then the motor/pump that creates the vacuum.","flag":"Order depends on the lecture's diagram. Standard practice puts the collection bottle first, then the bacterial filter, then the motor (B); a diagram that puts the filter at the patient inlet would make it C."},{"n":40,"q":"Pulse oximetry tells you:","opts":[["A","ERG"],["B","EMG"],["C","Pulse rate"],["D","ECG"]],"a":"C","x":"Pulse oximetry reports oxygen saturation and pulse rate."},{"n":41,"q":"……….. is more dense than the soft tissues, allows few of the X-rays to pass through and appears white on the X-ray.","opts":[["A","Bone"],["B","Kidney"],["C","Liver"],["D","Blood"]],"a":"A","x":"Bone is denser than soft tissue, lets few X-rays through and therefore looks white on the film."},{"n":42,"q":"………………………. hemoglobin absorbs more red light and allows more infrared light to pass through:","opts":[["A","Oxygenated"],["B","Deoxygenated"],["C","All of the above"],["D","None of the above"]],"a":"B","x":"Deoxygenated hemoglobin absorbs more red light (660 nm) and lets more infrared (940 nm) through."},{"n":43,"q":"One of these isn’t a Defibrillator electrode:","opts":[["A","Spoon type"],["B","Paddle type"],["C","Pad type"],["D","Bulb type"]],"a":"D","x":"Defibrillator electrodes come as paddles, pads and spoon types; bulb type is not one of them."},{"n":44,"q":"Oximetry Probe Placement at all of the following except:","opts":[["A","Finger"],["B","Earlobe"],["C","Heel (neonates)"],["D","Head"]],"a":"D","x":"Oximeter probes go on finger, earlobe and heel; the head is not a placement site."},{"n":45,"q":"…….. is a very fast, irregular heart rhythm in the lower heart chambers (ventricles):","opts":[["A","Cardiac dysrhythmia"],["B","Ventricular Fibrillation"],["C","Atrial Fibrillation"],["D","None of the above"]],"a":"B","x":"Ventricular fibrillation is a rapid, chaotic rhythm of the ventricles, and it is what a defibrillator shocks."},{"n":46,"q":"All are Functions of Anesthesia Machine except:","opts":[["A","Provides O2"],["B","Accurately mixes anesthetic gases and vapors"],["C","Enables patient ventilation"],["D","Measuring blood glucose"]],"a":"D","x":"The anesthesia machine supplies O2, mixes gases and ventilates the patient; blood glucose measurement is not its job."},{"n":47,"q":"The voltage applied across an X-rays tube is nearly:","opts":[["A","10 V"],["B","100 V"],["C","100 kV"],["D","10 MV"]],"a":"C","x":"Diagnostic tube voltages are in the tens of kilovolts, around 100 kV."},{"n":48,"q":"Anesthesia Machine can give 35-70 L/min of flow with a pressure of 45-60 PSIG of only oxygen by pressing:","opts":[["A","O2 Flush"],["B","Vaporizer"],["C","APL"],["D","Safety knob"]],"a":"A","x":"The O2 flush button bypasses the flowmeter and delivers a high flow (35-70 L/min) of pure oxygen at pipeline pressure."},{"n":49,"q":".................... is the device that uses an adjustable needle valve to deliver the desired flow of oxygen in ml or liters per minute to the patient breathing circuit:","opts":[["A","O2 Flush"],["B","Vaporizer"],["C","APL"],["D","O2 flowmeter"]],"a":"D","x":"The oxygen flowmeter uses a needle valve to set the exact flow in ml or L per minute."},{"n":50,"q":".................. absorbs Carbon dioxide from the patient breathing circuit in Anesthesia Machine:","opts":[["A","Soda lime"],["B","Vaporizer"],["C","APL"],["D","O2 flowmeter"]],"a":"A","x":"Soda lime absorbs the CO2 from the exhaled gas so the gas can be rebreathed."},{"n":51,"q":"In Anesthesia Machine excess gas is discharged through the:","opts":[["A","Soda lime"],["B","Vaporizer"],["C","APL valve"],["D","O2 flowmeter"]],"a":"C","x":"The adjustable pressure-limiting (APL) valve releases excess gas from the circuit."},{"n":52,"q":"All of the following medical gases are used in Anesthesia Machine except:","opts":[["A","Oxygen"],["B","Nitrous oxide"],["C","Medical air"],["D","Carbon dioxide"]],"a":"D","x":"Oxygen, nitrous oxide and medical air are used; carbon dioxide is not delivered to the patient as a carrier gas."},{"n":53,"q":"Piped oxygen is supplied at a pressure of about ........ at the terminal end.","opts":[["A","4-5 Bar"],["B","14-15 Bar"],["C","120 Bar"],["D","1-2 Bar"]],"a":"A","x":"Piped (pipeline) oxygen arrives at the terminal unit at about 4-5 bar (about 50-55 psi)."},{"n":54,"q":"............. deliver fresh gas from a compressed gas source during each inspiration, and discharge all exhaled gas into the room:","opts":[["A","Anesthesia"],["B","Ventilators"],["C","Vaporizer"],["D","Oximetry"]],"a":"B","x":"A ventilator delivers fresh gas from the compressed source on each inspiration and dumps exhaled gas to the room (non-rebreathing).","flag":"The description given matches a non-rebreathing circuit, not a ventilator as such. 'Ventilators' (B) is the only option that fits."},{"n":55,"q":"……….. uses electricity to heat an object that is then used to burn a specific site e.g. a hot wire:","opts":[["A","Electrocautery"],["B","Ventilator"],["C","Anesthesia"],["D","Electrosurgery"]],"a":"A","x":"Electrocautery heats a wire element with current and uses the hot tip to burn tissue; no current flows through the patient."},{"n":56,"q":"………. the electrical current heats the tissue. The current must pass through the tissue to produce the desired effect:","opts":[["A","Electrocautery"],["B","Ventilators"],["C","Anesthesia"],["D","Electrosurgery"]],"a":"D","x":"In electrosurgery the high-frequency current itself passes through the tissue and heats it."},{"n":57,"q":"…… divides tissue with electric sparks that focus intense heat at surgical site. By sparking we achieve maximum current concentration:","opts":[["A","Cutting"],["B","Fulguration"],["C","Desiccation"],["D","Welding"]],"a":"A","x":"Cutting uses sparks with maximum current concentration to divide tissue; fulguration and desiccation coagulate."},{"n":58,"q":"In electrosurgery, an electrode that collects the current used to operate on the patient and returns it to a current generator is called:","opts":[["A","Patient Return Electrode"],["B","Patient Active Electrode"],["C","Power cable"],["D","Bipolar Cable"]],"a":"A","x":"The patient return electrode (dispersive pad) collects the current and returns it to the generator."},{"n":59,"q":"ECG, EEG, X-ray machines, CT, MRI machines are types of …… Equipment:","opts":[["A","Therapeutic"],["B","Diagnostics"],["C","Research"],["D","Life support"]],"a":"B","x":"ECG, EEG, X-ray, CT and MRI all measure body function or structure, so they are diagnostic equipment."},{"n":60,"q":"Endoscopes machines are types of:","opts":[["A","Therapeutic Equipment only"],["B","Diagnostics Equipment only"],["C","Diagnostics & Therapeutic Equipment"],["D","Life support Equipment"]],"a":"C","x":"Endoscopes both look (diagnostic) and allow treatment such as biopsy or cautery (therapeutic)."},{"n":61,"q":"All are types of laboratory equipment except:","opts":[["A","Sample separation"],["B","Microscopy"],["C","Hematology"],["D","X-ray"]],"a":"D","x":"Sample separation, microscopy and hematology are laboratory equipment; X-ray is imaging equipment."},{"n":62,"q":"The upper two chambers of the heart are called:","opts":[["A","Atria"],["B","Ventricles"],["C","Heart valve"],["D","Atria and Ventricle"]],"a":"A","x":"The two upper chambers are the atria."},{"n":63,"q":"The lower two chambers of the heart are called:","opts":[["A","Atria"],["B","Ventricles"],["C","Heart valve"],["D","Atria and Ventricle"]],"a":"B","x":"The two lower chambers are the ventricles."},{"n":64,"q":"Red light is in the ................. wavelength light band.","opts":[["A","660 nm"],["B","900-940 nm"],["C","200 nm"],["D","1200 nm"]],"a":"A","x":"Red light sits around 660 nm, which is why red LEDs are used in the pulse oximeter."},{"n":65,"q":"Infrared light is in the ................. wavelength.","opts":[["A","660 nm"],["B","900-940 nm"],["C","200 nm"],["D","1200 nm"]],"a":"B","x":"Infrared light in oximetry is around 900-940 nm."},{"n":66,"q":"…. allows anesthetist to provide measured amount of oxygen to the patient:","opts":[["A","Manometer"],["B","Diathermy"],["C","Pulse oximeter"],["D","Flowmeter"]],"a":"D","x":"The flowmeter lets the anesthetist set a measured oxygen flow to the patient."},{"n":67,"q":"What does AED stand for?","opts":[["A","Automated External Device"],["B","Automated External Defibrillator"],["C","Automated Emergency Device"],["D","Automated Emergency Defibrillator"]],"a":"B","x":"AED stands for Automated External Defibrillator."},{"n":68,"q":"What is the primary function of an AED?","opts":[["A","To monitor vital signs"],["B","To analyze heart rhythm and deliver shocks"],["C","To provide medication"],["D","To perform CPR"]],"a":"B","x":"An AED analyses the rhythm and advises or delivers a shock; it does not monitor vitals, give drugs or do CPR."},{"n":69,"q":"What happens to the Status Indicator during a self-test?","opts":[["A","It stays green"],["B","It turns red"],["C","It flashes blue"],["D","It turns yellow"]],"a":"A","x":"When the self-test passes, the status indicator stays green; a failure turns it red.","flag":"Worked out from question 79. If the self-test fails the indicator turns red, so when the self-test passes it stays green (A)."},{"n":70,"q":"What energy level is recommended for the first shock given to adults?","opts":[["A","100 joules"],["B","200 joules"],["C","300 joules"],["D","400 joules"]],"a":"B","x":"The recommended first shock for an adult is 200 J (360 J for later monophasic shocks)."},{"n":71,"q":"Which type of defibrillator requires clinical expertise to operate?","opts":[["A","Automatic"],["B","External"],["C","Manual"],["D","Internal"]],"a":"C","x":"A manual defibrillator needs the operator to read the rhythm and choose the energy, so it needs clinical training."},{"n":72,"q":"What is ventricular fibrillation?","opts":[["A","A normal heart rhythm"],["B","A very fast, irregular heart rhythm"],["C","Slow heartbeats"],["D","Steady heartbeats"]],"a":"B","x":"Ventricular fibrillation is a very fast, irregular rhythm of the ventricles with no useful pumping."},{"n":73,"q":"How does a defibrillator help during ventricular fibrillation?","opts":[["A","By monitoring heart rate"],["B","By applying a high energy shock"],["C","By pacing the heart"],["D","By administering medication"]],"a":"B","x":"The defibrillator depolarises the heart muscle with a high-energy shock so a normal rhythm can restart."},{"n":74,"q":"What type of defibrillator is implanted inside the body?","opts":[["A","External Defibrillator"],["B","Manual Defibrillator"],["C","Internal Defibrillator"],["D","Automatic Defibrillator"]],"a":"C","x":"An internal (implantable) defibrillator, such as an ICD, is implanted inside the body."},{"n":75,"q":"What is the maximum energy delivered by a biphasic defibrillator?","opts":[["A","100 joules"],["B","200 joules"],["C","300 joules"],["D","360 joules"]],"a":"B","x":"A biphasic defibrillator delivers at most about 200 J; monophasic units go up to 360 J."},{"n":76,"q":"What is the purpose of the capacitor in a defibrillator?","opts":[["A","To store electrical energy"],["B","To monitor heart rhythm"],["C","To administer shocks"],["D","To provide power supply"]],"a":"A","x":"The capacitor stores the charge and then releases it in a few milliseconds as the shock."},{"n":77,"q":"What is the correct placement for electrodes in an anterior-posterior position?","opts":[["A","Both on the front of the chest"],["B","One on the front and one on the back"],["C","Both on the sides"],["D","One on the neck and one on the chest"]],"a":"B","x":"Anterior-posterior means one electrode on the front of the chest and one on the back."},{"n":78,"q":"What should be checked daily for AED maintenance?","opts":[["A","Battery life only"],["B","Status Indicator and equipment"],["C","Expiration dates only"],["D","External appearance only"]],"a":"B","x":"The daily check is the status indicator plus the equipment (pads, battery, cables), not just one item."},{"n":79,"q":"What happens if a defibrillator's self-test is unsuccessful?","opts":[["A","It continues to operate"],["B","The indicator stays green"],["C","The indicator turns red"],["D","The device shuts down"]],"a":"C","x":"A failed self-test turns the status indicator red so staff know the unit is not ready."},{"n":80,"q":"What condition does atrial fibrillation represent?","opts":[["A","Irregular rhythm in the ventricles"],["B","Irregular rhythm in the atria"],["C","Steady heartbeats"],["D","No heartbeats"]],"a":"B","x":"Atrial fibrillation is an irregular, chaotic rhythm of the atria."},{"n":81,"q":"What is the role of inductors in a defibrillator?","opts":[["A","To provide energy storage"],["B","To prolong current flow"],["C","To analyze heart rhythm"],["D","To administer shocks"]],"a":"B","x":"The inductor smooths and prolongs the discharge, lengthening the current flow through the patient."},{"n":82,"q":"What is the appropriate gel usage for defibrillator paddles?","opts":[["A","No gel is needed"],["B","Too little gel increases burn risk"],["C","Too much gel is always better"],["D","Gel can be replaced with water"]],"a":"B","x":"Too little gel raises the contact resistance and burns the skin; the pads must be well covered but not dripping."},{"n":83,"q":"What is the impact of time on survival rates after cardiac arrest?","opts":[["A","No impact"],["B","After 8 minutes, neurological damage begins"],["C","After 20 minutes, survival is guaranteed"],["D","Time does not affect survival rates"]],"a":"B","x":"Survival falls fast with time; neurological damage starts within minutes (about 8 minutes in the material)."},{"n":84,"q":"Which type of defibrillator is small and guides the operator through voice prompts?","opts":[["A","Internal"],["B","Manual"],["C","Automatic"],["D","External"]],"a":"C","x":"The automatic (AED) type is small and talks the operator through each step with voice prompts."},{"n":85,"q":"What is a key component of an implantable cardioverter defibrillator (ICD)?","opts":[["A","It provides continuous monitoring"],["B","It only delivers shocks, never pacing"],["C","It is only used for emergencies"],["D","It is not programmable"]],"a":"A","x":"An ICD monitors the rhythm continuously and shocks (and paces) when it detects a dangerous arrhythmia."},{"n":86,"q":"What is the function of the defibrillator paddles?","opts":[["A","To monitor blood pressure"],["B","To deliver electrical shocks to the heart"],["C","To provide medication"],["D","To perform CPR"]],"a":"B","x":"The paddles carry the shock from the defibrillator to the patient's chest."},{"n":88,"q":"Gas source - compressed oxygen:","opts":[["A","Contraction of the heart"],["B","Provides for the oxygen requirements"],["C","Life support equipment"],["D","None of the above"]],"a":"B","x":"A compressed oxygen cylinder supplies the oxygen the patient needs."},{"n":89,"q":"Cylinder sizes are designated according to letters, which one is common?","opts":[["A","Size M"],["B","Size V"],["C","Size B"],["D","Size E"]],"a":"D","x":"Size E is the common small cylinder used on anesthesia machines and emergency trolleys."},{"n":90,"q":"Oxygen in the high-pressure tank is at up to:","opts":[["A","2200 psi"],["B","50 psi"],["C","4000 psi"],["D","None of the above"]],"a":"A","x":"A full oxygen cylinder holds about 2000-2200 psi."},{"n":91,"q":"In the anesthetic machine, the pressure is lowered by a regulator to provide a safe operating pressure:","opts":[["A","10/20 psi"],["B","45/50 psi"],["C","200/300 psi"],["D","1000/2000 psi"]],"a":"B","x":"The regulator drops cylinder pressure to a safe working pressure of about 45-50 psi."},{"n":92,"q":"Flow rates are expressed in:","opts":[["A","Liter/second"],["B","Liter/minute"],["C","Liter/hour"],["D","None of the above"]],"a":"B","x":"Gas flow rates are set and read in litres per minute."},{"n":93,"q":"This supplies O2 in an emergency directly from the high pressure circuit and it is pure O2:","opts":[["A","Flowmeter"],["B","Vaporizer"],["C","O2 flush"],["D","All of them"]],"a":"C","x":"The O2 flush button gives pure oxygen straight from the high-pressure circuit in an emergency."},{"n":94,"q":"………….. is designed to convert liquid anesthetic to vapor and to add a controlled amount of vapor to the carrier gas flowing through the machine:","opts":[["A","Flowmeter"],["B","Vaporizer"],["C","O2 flush"],["D","All of them"]],"a":"B","x":"The vaporizer turns liquid anesthetic into vapour and adds a controlled amount to the carrier gas."},{"n":95,"q":"Devices intended for surgical cutting and for controlling bleeding by causing coagulation:","opts":[["A","ECG"],["B","Anesthesia"],["C","Pulse oximetry"],["D","Diathermy"]],"a":"D","x":"Diathermy (electrosurgery) cuts tissue and coagulates blood vessels with high-frequency current."},{"n":96,"q":"Which one is not a component of Diathermy?","opts":[["A","Generator"],["B","Active electrode"],["C","Patient return electrode"],["D","Transistor"]],"a":"D","x":"Diathermy has a generator, an active electrode and a return electrode; a transistor is not one of its parts."},{"n":97,"q":"If there is partial detachment (of the return electrode):","opts":[["A","Thermal injury, often a burn happened"],["B","Nothing happened"],["C","Electrode can become “active”"],["D","A & C"]],"a":"D","x":"A partly detached return electrode concentrates the current at the contact point, causing a burn, and the electrode can act as an active one."},{"n":98,"q":"………. Equipment used during surgeries and other medical treatments to help patients recover:","opts":[["A","Laboratory"],["B","Research"],["C","Diagnostics"],["D","Therapeutic"]],"a":"D","x":"Therapeutic equipment is used during surgery and treatment to help the patient recover."},{"n":99,"q":"Deoxygenated hemoglobin ……. more red light and allows more infrared light to …… through:","opts":[["A","pass & absorb"],["B","pass & prevent"],["C","absorb & pass"],["D","prevent & absorb"]],"a":"C","x":"Deoxygenated hemoglobin absorbs more red light and lets more infrared through, so it absorbs red and passes infrared."},{"n":100,"q":"The contraction in the heart is collected by the:","opts":[["A","(SA) node"],["B","(AV) node"],["C","Heart fiber"],["D","Atria"]],"a":"A","x":"The SA node is the natural pacemaker; its impulse is what the ECG records as the start of contraction."},{"n":101,"q":"………… is the filament that causes thermionic emission:","opts":[["A","Cathode"],["B","Collimator"],["C","Grid"],["D","Anode"]],"a":"A","x":"The cathode filament is heated and gives off electrons by thermionic emission."},{"n":102,"q":"…... can pull out mucus, saliva, and other fluids for cleaning the airway for easy breathing:","opts":[["A","Pulse oximetry"],["B","Suction machine"],["C","X-ray"],["D","Ultrasound"]],"a":"B","x":"The suction machine pulls out mucus, saliva and other fluids to clear the airway."},{"n":103,"q":"Ultrasound imaging depends mainly on:","opts":[["A","High-frequency sound waves and their echoes"],["B","X-ray radiation passing through the body"],["C","Magnetic fields produced by body tissues"],["D","Electrical signals generated by the heart"]],"a":"A","x":"Ultrasound works with high-frequency sound and echoes, as the definition states."},{"n":104,"q":"The average propagation velocity of ultrasound in soft tissue is approximately:","opts":[["A","330 m/s"],["B","1480 m/s"],["C","1540 m/s"],["D","4080 m/s"]],"a":"C","x":"The average speed of sound in soft tissue is about 1540 m/s, the value scanners assume."},{"n":105,"q":"When an electrical current is applied to the piezoelectric crystals inside the transducer probe, they:","opts":[["A","Produce magnetic fields"],["B","Change shape rapidly and generate sound waves"],["C","Store the ultrasound images"],["D","Display the processed data"]],"a":"B","x":"The piezoelectric crystal changes shape rapidly when driven by a voltage, which launches the sound wave."},{"n":106,"q":"Which component is responsible for processing the received electrical signals and performing the necessary calculations?","opts":[["A","Display"],["B","Printer"],["C","Keyboard/Cursor"],["D","Central Processing Unit (CPU)"]],"a":"D","x":"The CPU processes the returning signals and does the calculations that build the image."},{"n":107,"q":"The transducer pulse controls are used to adjust:","opts":[["A","Image storage and printing"],["B","Amplitude, frequency, and duration of ultrasound pulses"],["C","The temperature of body tissues"],["D","The speed of blood flow directly"]],"a":"B","x":"The pulse controls set the amplitude, frequency and duration of the transmitted pulses."},{"n":108,"q":"Which component allows the operator to add notes and take measurements from the displayed image?","opts":[["A","Disk storage device"],["B","Keyboard/Cursor"],["C","Transducer probe"],["D","Printer"]],"a":"B","x":"The keyboard and cursor let the operator type notes and measure on the image."},{"n":109,"q":"Three-dimensional ultrasound images are produced by:","opts":[["A","Increasing the frequency of the ultrasound waves only"],["B","Combining several two-dimensional images using specialized software"],["C","Measuring the temperature of body tissues"],["D","Using reflected waves without computer processing"]],"a":"B","x":"3D images are built by combining many 2D slices with specialised software."},{"n":110,"q":"In Doppler ultrasound, when an object moves toward the probe, the frequency of the reflected echoes generally:","opts":[["A","Increases"],["B","Decreases"],["C","Remains constant"],["D","Disappears"]],"a":"A","x":"Moving toward the probe compresses the returning wave, so the echo frequency rises (positive Doppler shift)."},{"n":111,"q":"Which material is commonly used in medical ultrasound transducers?","opts":[["A","Copper"],["B","Aluminum"],["C","Lead Zirconate Titanate (PZT)"],["D","Stainless steel"]],"a":"C","x":"Lead zirconate titanate (PZT) is the standard piezoelectric ceramic for ultrasound transducers."},{"n":112,"q":"Which of the following is considered a possible biological effect of ultrasound?","opts":[["A","Ionizing radiation production"],["B","Cavitation and local temperature increase"],["C","Complete prevention of tissue heating"],["D","Permanent elimination of gas bubbles"]],"a":"B","x":"Cavitation (bubble formation) and heating are the recognised biological effects of ultrasound."},{"n":113,"q":"The heart of an X-ray machine is:","opts":[["A","Collimator"],["B","X-ray Tube"],["C","Grid"],["D","Film"]],"a":"B","x":"The X-ray tube is the heart of the machine: it produces the X-rays."},{"n":114,"q":"The Cathode is:","opts":[["A","A heated filament"],["B","A lead plate"],["C","A flat tungsten disc"],["D","A glass envelope"]],"a":"A","x":"The cathode is the heated filament that emits electrons."},{"n":115,"q":"Thermionic emission occurs when:","opts":[["A","The anode is cooled"],["B","The filament is heated"],["C","The grid absorbs radiation"],["D","The film is exposed"]],"a":"B","x":"Thermionic emission happens when the filament is heated enough to release electrons."},{"n":116,"q":"The Anode is made of:","opts":[["A","Aluminum"],["B","Copper"],["C","Tungsten"],["D","Lead"]],"a":"C","x":"The anode target is made of tungsten for its high melting point and high atomic number."},{"n":117,"q":"The Operating Console controls:","opts":[["A","Patient position only"],["B","kVp, mA, and exposure time"],["C","Film size only"],["D","Grid movement only"]],"a":"B","x":"The operating console sets kVp, mA and exposure time."},{"n":118,"q":"Which component supplies power to the X-ray tube?","opts":[["A","High Frequency Generator"],["B","Collimator"],["C","Bucky"],["D","Film"]],"a":"A","x":"The high-frequency generator supplies the high voltage and current to the X-ray tube."},{"n":119,"q":"The Collimator is used to:","opts":[["A","Produce electrons"],["B","Reduce scattered radiation"],["C","Restrict the X-ray beam"],["D","Record the image"]],"a":"C","x":"The collimator restricts the beam to the area of interest; the grid is what reduces scattered radiation."},{"n":120,"q":"The Grid is placed:","opts":[["A","Before the patient"],["B","After the patient"],["C","Inside the Cathode"],["D","Inside the Generator"]],"a":"B","x":"The grid sits between the patient and the film/detector, so it is after the patient in the beam path."},{"n":121,"q":"The Bucky is used to:","opts":[["A","Support the Grid and image receptor"],["B","Produce X-rays"],["C","Heat the filament"],["D","Control kVp"]],"a":"A","x":"The Bucky holds the grid and the image receptor and moves them with the tube."},{"n":122,"q":"Dense tissues such as bones appear __ on the X-ray film:","opts":[["A","Black"],["B","Dark gray"],["C","White"],["D","Transparent"]],"a":"C","x":"Bone absorbs the beam, so it appears white on the X-ray film."}],"tf":[{"n":1,"text":"Radiation quantity is expressed in Milli-Roentgen (mR) or mR/mAs.","answer":"True"},{"n":2,"text":"Soft tissues, like muscles, appear white on the film because they block most of the radiation.","answer":"False"},{"n":3,"text":"The examination room may be kept cool to keep the equipment from overheating.","answer":"True"},{"n":4,"text":"The Anode is the filament that causes thermionic emission.","answer":"False"},{"n":5,"text":"The Grid is placed directly before the patient and works to minimize the field of view.","answer":"False"},{"n":6,"text":"The vaporizer is graduated in percent concentrations.","answer":"True"},{"n":7,"text":"If the oxygen flow is turned off, anesthetic is delivered to the patient any more.","answer":"False"},{"n":8,"text":"In rebreathing circuit, gases exhaled by the patient travel through the expiratory hose and enter the carbon dioxide canister.","answer":"True"},{"n":9,"text":"In rebreathing circuit expired oxygen and anesthetic vapor are re-circulated and reused.","answer":"True"},{"n":10,"text":"The non-rebreathing circuit, exhaled gases doesn’t pass through another hose and may enter a reservoir bag.","answer":"False"},{"n":11,"text":"The non-rebreathing circuit higher waste of both carrier gas and anesthetic results in increased cost.","answer":"True"},{"n":12,"text":"Electrocautery passing electrical current through tissues.","answer":"False"},{"n":13,"text":"Electrosurgery using current to heat an element which applied to tissues.","answer":"False"},{"n":14,"text":"The ESU converts electrical energy drawn from the mains supply to a high frequency current.","answer":"True"},{"n":15,"text":"Direct Coupling Occurs when the active electrode touches another metal instrument.","answer":"True"}],"fill":[{"n":17,"text":"ECG unit consists of filters & amplifier.","prompt":"ECG unit consists of ____.","ans":"filters & amplifier","x":"The ECG chain filters out noise and amplifies the tiny (about 1 mV) heart signal before it is displayed."},{"n":18,"text":"A conductive pad in contact with the body that makes an electrical circuit with the ECG.","prompt":"____ : a conductive pad in contact with the body that makes an electrical circuit with the ECG.","ans":"Electrode","x":"The electrode is the conductive pad that closes the circuit between the skin and the ECG machine."},{"n":19,"text":"The most common electrode is the silver and silver chloride electrode.","prompt":"The most common electrode is the ____ electrode.","ans":"silver / silver chloride (Ag/AgCl)","x":"Ag/AgCl is stable, low-noise and barely polarises against living tissue, so it is the standard ECG electrode."},{"n":20,"text":"The contraction in the heart is collected by the sino atrial (SA) node.","prompt":"The contraction in the heart is collected by the ____.","ans":"sino-atrial (SA) node","x":"The SA node is the natural pacemaker; its impulse starts each contraction and is what the ECG records."},{"n":21,"text":"Pulse oximetry is a noninvasive method for monitoring a person's oxygen saturation.","prompt":"____ is a noninvasive method for monitoring a person's oxygen saturation.","ans":"Pulse oximetry","x":"Pulse oximetry reads oxygen saturation (SpO2) through the skin with red and infrared light."},{"n":22,"text":"Deoxygenated hemoglobin absorbs more red light and allows more infrared light to pass through.","prompt":"Deoxygenated hemoglobin ____ more red light and allows more infrared light to pass through.","ans":"absorbs","x":"Deoxygenated hemoglobin takes in more red (660 nm) light and lets more infrared (940 nm) through."},{"n":23,"text":"Oxygenated hemoglobin absorbs more infrared light and allows more red lights to pass through.","prompt":"Oxygenated hemoglobin absorbs more ____ light and allows more red light to pass through.","ans":"infrared","x":"Oxygenated hemoglobin absorbs more infrared and passes more red, which is the opposite of deoxygenated blood."},{"n":24,"text":"Red light is in the 660 nm wavelength light band.","prompt":"Red light is in the ____ wavelength light band.","ans":"660 nm","x":"Red light in the oximeter sits at about 660 nm."},{"n":25,"text":"Infrared light is in the 900-940 nm wavelength light.","prompt":"Infrared light is in the ____ wavelength.","ans":"900-940 nm","x":"The infrared LED in a pulse oximeter works at about 900-940 nm."},{"n":26,"text":"Sensors are divided into 2 components: Transmitter & receiver.","prompt":"Sensors are divided into 2 components: ____.","ans":"transmitter & receiver","x":"The transmitter sends the light through the tissue and the receiver (photodetector) measures how much comes out."},{"n":27,"text":"Transmittance measures the amount of light that passes through the tissue as in a finger probe.","prompt":"____ measures the amount of light that passes through the tissue, as in a finger probe.","ans":"Transmittance","x":"Transmittance mode reads the light that travels through the tissue, as with a finger or ear probe."},{"n":28,"text":"Reflectance measures the amount of light reflected back to the probe.","prompt":"____ measures the amount of light reflected back to the probe.","ans":"Reflectance","x":"Reflectance mode reads the light bounced back to the probe, used where tissue cannot be transilluminated."}],"essay":[{"n":1,"q":"Write short notes on / Explain the working methodology of an ultrasound machine, starting from transmitting sound waves into the body until displaying the final image.","answer":["1. The probe transmits high-frequency sound waves into the body.","2. Some waves are reflected back as echoes.","3. The probe receives the reflected waves.","4. The CPU processes the signals and displays a 2D image."]},{"n":2,"q":"Differentiate / Compare between 3D Ultrasound Imaging and Doppler Ultrasound in terms of their working principles and clinical applications.","answer":["3D Ultrasound: Combines several 2D images using specialized software to produce 3D images.","Doppler Ultrasound: Measures changes in echo frequency to calculate the speed of moving objects, mainly blood flow."]},{"n":3,"q":"Mention the three main components of an X-ray machine.","answer":["Operating Console, High Frequency Generator, and X-ray Tube."]},{"n":4,"q":"What is the main function of the Collimator and Grid?","answer":["Collimator: Restricts the X-ray beam.","Grid: Eliminates scattered radiation."]},{"n":5,"q":"What are the internal parts of the X-ray tube?","answer":["Cathode and Anode."]},{"n":6,"q":"Write three types of medical devices.","answer":["1. Clinical Equipment","2. Laboratory Equipment","3. Research Equipment"]},{"n":7,"q":"List three types of laboratory equipment.","answer":["Sample separation, Microscopy, and Hematology."]},{"n":8,"q":"What is ECG used for?","answer":["1. Diagnose and assist in treating heart disease and arrhythmias.","2. Determine a patient’s response to drug therapy.","3. Reveal changes in heart function."]},{"n":9,"q":"What does Pulse Oximetry tell us, and where are the common probe placement sites?","answer":["Measurements: SPO2 and Pulse rate.","Placement Sites: Finger, Heel, and Earlobe."]},{"n":10,"q":"What are the limitations for pulse oximetry?","answer":["Lipids in blood plasma.","Interference from external light or color, including nail polish.","Having cold hands or poor circulation.","Carbon monoxide poisoning can’t be altered/distinguished by a pulse oximeter."]}]};
+</script>
+<script>
+(function(){
+  "use strict";
+  var KEY = "bme-qb-v2";
+  var PAGE = 25;
+
+  var PART_EN = {mcq:"MCQ", tf:"True / False", fill:"Fill in the Blanks", essay:"Essay & Short Answer"};
+
+  /* ---------- build one flat list ---------- */
+  var ITEMS = [];
+  DATA.mcq.forEach(function(q){
+    ITEMS.push({id:"m"+q.n, part:"mcq", n:q.n, q:q.q, opts:q.opts, ans:q.a, exp:q.x, flag:q.flag||"",
+      hay:(q.q+" "+q.opts.map(function(o){return o[1];}).join(" ")).toLowerCase()});
+  });
+  DATA.tf.forEach(function(t){
+    ITEMS.push({id:"t"+t.n, part:"tf", n:t.n, q:t.text, answer:t.answer, hay:t.text.toLowerCase()});
+  });
+  DATA.fill.forEach(function(f){
+    ITEMS.push({id:"f"+f.n, part:"fill", n:f.n, q:f.text, prompt:f.prompt, ans:f.ans, exp:f.x, flag:f.flag||"",
+      hay:(f.text+" "+f.ans).toLowerCase()});
+  });
+  DATA.essay.forEach(function(e){
+    ITEMS.push({id:"e"+e.n, part:"essay", n:e.n, q:e.q, ans:e.answer, hay:(e.q+" "+e.answer.join(" ")).toLowerCase()});
+  });
+
+  var state = {part:"all", q:"", shuffle:false, order:null, marksOnly:false, shown:PAGE};
+  var saved = {answers:{}, marks:{}, revealed:{}};
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var p = JSON.parse(raw); saved.answers = p.answers||{}; saved.marks = p.marks||{}; saved.revealed = p.revealed||{}; }
+  }catch(e){}
+  function persist(){
+    try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
+  }
+
+  var $ = function(s){ return document.querySelector(s); };
+  var listEl = $("#list"), countEl = $("#count"), moreBtn = $("#more"),
+      progEl = $("#prog"), okEl = $("#okCount"), badEl = $("#badCount"), noteEl = $("#mcqNote");
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function shuffleArr(a){
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+
+  function visible(){
+    var out = ITEMS.filter(function(it){
+      if(state.part!=="all" && it.part!==state.part) return false;
+      if(state.marksOnly && !saved.marks[it.id]) return false;
+      if(state.q && it.hay.indexOf(state.q)===-1) return false;
+      return true;
+    });
+    if(state.shuffle){
+      if(!state.order || state.order.length!==out.length) state.order = shuffleArr(out.slice());
+      out = state.order;
+    }
+    return out;
+  }
+
+  function optText(it, k){
+    for(var i=0;i<it.opts.length;i++){ if(it.opts[i][0]===k) return it.opts[i][1]; }
+    return "";
+  }
+
+  function optsHtml(it){
+    var sel = saved.answers[it.id];
+    return '<div class="opts">' + it.opts.map(function(o){
+      var cls = "opt", on = sel===o[0] ? ' aria-pressed="true"' : ' aria-pressed="false"';
+      if(sel){
+        if(o[0]===it.ans) cls += " correct";
+        else if(o[0]===sel) cls += " wrong";
+      }
+      return '<button class="'+cls+'" data-act="pick" data-id="'+it.id+'" data-k="'+o[0]+'"'+on+'>'+
+             '<span class="k">'+o[0]+'</span><span>'+esc(o[1])+'</span></button>';
+    }).join("") + '</div>';
+  }
+
+  function explHtml(it){
+    var h = "";
+    if(it.exp) h += '<div class="expl"><span class="lbl">التفسير</span>'+esc(it.exp)+'</div>';
+    if(it.flag) h += '<div class="flag"><b>⚠ السؤال فيه لبس</b>'+esc(it.flag)+'</div>';
+    return h;
+  }
+
+  function mcqHtml(it){
+    var sel = saved.answers[it.id];
+    var h = '<p class="qtext">'+esc(it.q)+'</p>'+optsHtml(it);
+    if(sel){
+      var ok = sel===it.ans;
+      h += '<div class="verdict '+(ok?"ok":"no")+'">'+
+        (ok ? '<b>✓ إجابة صح</b> <span class="en">('+it.ans+')</span>'
+            : '<b>✗ غلط — الإجابة الصح: '+it.ans+'</b> <span class="en">('+esc(optText(it,it.ans))+')</span>')+
+        '</div>' + explHtml(it);
+    }
+    return h;
+  }
+
+  function tfHtml(it){
+    var a = saved.answers[it.id];
+    var html = '<div class="tfrow">';
+    ["True","False"].forEach(function(v){
+      var cls = "tfbtn";
+      if(a){
+        if(v===it.answer) cls += " correct";
+        else if(v===a) cls += " wrong";
+      }
+      html += '<button class="'+cls+'" data-act="tf" data-id="'+it.id+'" data-v="'+v+'"'+(a?' aria-pressed="'+(a===v)+'"':'')+'>'+
+              (v==="True"?"صح ✓":"خطأ ✗")+'</button>';
+    });
+    html += '</div>';
+    if(a){
+      var ok = a===it.answer;
+      var ar = function(v){ return v==="True" ? "صح" : "خطأ"; };
+      html += '<div class="verdict '+(ok?"ok":"no")+'">'+
+        (ok ? '<b>✓ إجابة صح</b> <span class="en">('+a+')</span>'
+            : '<b>✗ الإجابة الصح: '+ar(it.answer)+'</b> <span class="en">('+it.answer+')</span><span class="en2">إجابتك: '+ar(a)+' ('+a+')</span>')+
+        '</div>';
+    }
+    return html;
+  }
+
+  function fillHtml(it){
+    var open = saved.revealed[it.id];
+    var mark = saved.answers[it.id];
+    var gap = open ? '<span class="gap filled">'+esc(it.ans)+'</span>' : '<span class="gap">________</span>';
+    var h = '<div class="blankfill">'+esc(it.prompt).replace(/____/g, gap)+'</div>'+
+      '<button class="reveal" data-act="reveal" data-id="'+it.id+'" aria-expanded="'+(open?"true":"false")+'">'+
+      (open?"إخفاء الإجابة":"إظهار الإجابة")+'</button>';
+    if(open){
+      h += explHtml(it) +
+        '<div class="selfrow">'+
+        '<button class="selfbtn yes" data-act="self" data-id="'+it.id+'" data-v="ok" aria-pressed="'+(mark==="ok")+'">✓ عرفتها</button>'+
+        '<button class="selfbtn nope" data-act="self" data-id="'+it.id+'" data-v="no" aria-pressed="'+(mark==="no")+'">✗ غلطت فيها</button>'+
+        '</div>';
+    }
+    return h;
+  }
+
+  function essayAnswerHtml(lines){
+    var isList = lines.length>1 && /^\d+\./.test(lines[0]);
+    if(isList){
+      return '<ol>'+lines.map(function(l){ return '<li>'+esc(l.replace(/^\d+\.\s*/,""))+'</li>'; }).join("")+'</ol>';
+    }
+    return lines.map(function(l){ return '<p>'+esc(l)+'</p>'; }).join("");
+  }
+
+  function cardHtml(it){
+    var marked = saved.marks[it.id] ? " marked" : "";
+    var head = '<div class="chead"><span class="badge '+it.part+'">'+PART_EN[it.part]+'</span>'+
+      '<span class="qn">#'+it.n+'</span>'+
+      (it.flag ? '<span class="flagdot" title="السؤال فيه لبس">⚠</span>' : "")+
+      '<button class="star" data-act="mark" data-id="'+it.id+'" aria-pressed="'+(saved.marks[it.id]?"true":"false")+'" aria-label="علّم للمراجعة" title="علّم للمراجعة">'+(saved.marks[it.id]?"★":"☆")+'</button></div>';
+
+    var body = "";
+    if(it.part==="mcq"){
+      body = mcqHtml(it);
+    } else if(it.part==="tf"){
+      body = '<p class="qtext">'+esc(it.q)+'</p>'+tfHtml(it);
+    } else if(it.part==="fill"){
+      body = fillHtml(it);
+    } else {
+      var open = saved.revealed[it.id];
+      body = '<p class="qtext">'+esc(it.q)+'</p>'+
+        '<button class="reveal" data-act="reveal" data-id="'+it.id+'" aria-expanded="'+(open?"true":"false")+'">'+
+        (open?"إخفاء الإجابة النموذجية":"إظهار الإجابة النموذجية")+'</button>'+
+        (open?'<div class="answer"><span class="lbl">Model Answer</span>'+essayAnswerHtml(it.ans)+'</div>':"");
+    }
+    return '<article class="card'+marked+'" data-id="'+it.id+'">'+head+body+'</article>';
+  }
+
+  function tally(){
+    var ok=0, bad=0, done=0, total=0;
+    DATA.mcq.forEach(function(q){
+      total++; var a = saved.answers["m"+q.n];
+      if(a){ done++; if(a===q.a) ok++; else bad++; }
+    });
+    DATA.tf.forEach(function(t){
+      total++; var a = saved.answers["t"+t.n];
+      if(a){ done++; if(a===t.answer) ok++; else bad++; }
+    });
+    DATA.fill.forEach(function(f){
+      total++; var a = saved.answers["f"+f.n];
+      if(a){ done++; if(a==="ok") ok++; else bad++; }
+    });
+    return {ok:ok, bad:bad, done:done, total:total};
+  }
+
+  function render(){
+    var items = visible();
+    var slice = items.slice(0, state.shown);
+    listEl.innerHTML = slice.length ? slice.map(cardHtml).join("") :
+      '<div class="empty">مفيش أسئلة مطابقة للفلتر أو البحث ده.</div>';
+    countEl.textContent = items.length ? (Math.min(state.shown,items.length)+" من "+items.length+" سؤال") : "";
+    moreBtn.hidden = items.length <= state.shown;
+    moreBtn.textContent = "عرض " + Math.min(PAGE, Math.max(0, items.length - state.shown)) + " سؤال كمان (" + (items.length - state.shown) + " فاضل)";
+    noteEl.hidden = false;
+    var s = tally();
+    okEl.textContent = "صح "+s.ok;
+    badEl.textContent = "غلط "+s.bad;
+    progEl.style.width = Math.round(s.done/s.total*100)+"%";
+  }
+
+  /* ---------- events ---------- */
+  listEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-act]"); if(!b) return;
+    var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
+    if(act==="mark"){
+      saved.marks[id] = !saved.marks[id];
+      if(!saved.marks[id]) delete saved.marks[id];
+      persist(); render(); return;
+    }
+    if(act==="pick"){
+      var k = b.getAttribute("data-k");
+      if(saved.answers[id]===k) delete saved.answers[id]; else saved.answers[id]=k;
+      persist(); render(); return;
+    }
+    if(act==="tf"){
+      var v = b.getAttribute("data-v");
+      if(saved.answers[id]===v) delete saved.answers[id]; else saved.answers[id]=v;
+      persist(); render(); return;
+    }
+    if(act==="self"){
+      var sv = b.getAttribute("data-v");
+      if(saved.answers[id]===sv) delete saved.answers[id]; else saved.answers[id]=sv;
+      persist(); render(); return;
+    }
+    if(act==="reveal"){
+      if(saved.revealed[id]) delete saved.revealed[id]; else saved.revealed[id]=true;
+      persist(); render(); return;
+    }
+  });
+
+  document.querySelectorAll("[data-part]").forEach(function(c){
+    c.addEventListener("click", function(){
+      state.part = c.getAttribute("data-part");
+      document.querySelectorAll("[data-part]").forEach(function(x){ x.setAttribute("aria-pressed", String(x===c)); });
+      state.shown = PAGE; render();
+    });
+  });
+
+  var qEl = $("#q");
+  var tmr=null;
+  qEl.addEventListener("input", function(){
+    clearTimeout(tmr);
+    tmr = setTimeout(function(){ state.q = qEl.value.trim().toLowerCase(); state.shown = PAGE; render(); }, 120);
+  });
+
+  $("#shuffle").addEventListener("click", function(){
+    state.shuffle = !state.shuffle;
+    this.setAttribute("aria-pressed", String(state.shuffle));
+    document.getElementById("shuffleLbl").textContent = state.shuffle ? "خلط شغّال" : "خلط";
+    state.order = null;
+    state.shown = PAGE; render();
+  });
+
+  $("#marksOnly").addEventListener("click", function(){
+    state.marksOnly = !state.marksOnly;
+    this.setAttribute("aria-pressed", String(state.marksOnly));
+    state.shown = PAGE; render();
+  });
+
+  moreBtn.addEventListener("click", function(){ state.shown += PAGE; render(); });
+
+  $("#reset").addEventListener("click", function(){
+    if(!confirm("أمسح كل إجاباتك ودرجاتك وعلامات المراجعة؟")) return;
+    saved = {answers:{}, marks:{}, revealed:{}};
+    persist(); render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
