@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>ميكروباص — خط المعهد</title>
+<meta name="description" content="لعبة ميكروباص: لمّ الركاب على الخط وابعد عن المطبات والحفر. إيد واحدة، دقيقة ونص.">
+<meta name="theme-color" content="#241a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f2b134'/%3E%3Crect x='14' y='12' width='36' height='40' rx='7' fill='%23f7f1e6'/%3E%3Crect x='19' y='17' width='26' height='10' rx='3' fill='%232a6bb5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/games.css?v=1">
+</head>
+<body class="g-bus">
+
+<canvas id="cv"></canvas>
+
+<div class="busbar">
+  <a href="index.html#home">&#8594; المشاريع</a>
+</div>
+
+<div class="hud-bus">
+  <div class="hb"><b id="moneyV">٠</b><i>أجرة</i></div>
+  <div class="hb"><b id="distV">٠</b><i>متر</i></div>
+  <div class="hb right"><div class="hearts" id="hearts"></div></div>
+  <div class="hb"><div class="seats" id="seats"></div></div>
+</div>
+
+<div class="overlay" id="ovStart">
+  <div class="panel">
+    <div class="kicker">خط المعهد</div>
+    <h1>ميكرو<em>باص</em></h1>
+    <p class="sub">لمّ الركاب على الخط وابعد عن المطبات والحفر. الرحلة بتخلص لما العربية تتكسر.</p>
+    <div class="how">
+      <div><span>١</span> دوس على يمين الشاشة أو شمالها تنقل بين الحارات.</div>
+      <div><span>٢</span> كل راكب بيركب = ١٠ جنيه في الجيب.</div>
+      <div><span>٣</span> ٦ ركاب والعربية تتملى = بونص الخط كامل.</div>
+      <div><span>٤</span> ٣ خبطات والعربية بتباظ.</div>
+    </div>
+    <button class="busbtn" id="startBtn">اركب</button>
+    <p class="sub" style="margin:12px 0 0;font-size:.74rem">أعلى أجرة: <b id="bestStart" style="color:var(--amber)">٠</b></p>
+  </div>
+</div>
+
+<div class="overlay" id="ovEnd" hidden>
+  <div class="panel">
+    <div class="kicker">آخر الرحلة</div>
+    <h1 id="endTitle">العربية باظت</h1>
+    <div class="resline">
+      <div><b id="endMoney">٠</b><span>أجرة</span></div>
+      <div><b id="endDist">٠</b><span>متر</span></div>
+      <div><b id="endPax">٠</b><span>راكب</span></div>
+    </div>
+    <div class="newbest" id="newBest" hidden>أعلى أجرة ليك لحد دلوقتي</div>
+    <button class="busbtn" id="againBtn">اركب تاني</button>
+    <a class="busbtn ghost" href="index.html#home">المشاريع</a>
+  </div>
+</div>
+
+<script src="assets/microbus.js?v=1"></script>
+</body>
+</html>

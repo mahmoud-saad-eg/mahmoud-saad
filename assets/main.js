@@ -361,6 +361,26 @@
     setScore(tally());
   }
 
+  /* ---------- games band ---------- */
+  function gamesHtml() {
+    return '<div class="playband"><div class="bandhead"><span class="pk">Games</span><h2>اللعب</h2>' +
+      '<p>حاجتين للطريق: تحدي أسئلة من بنوكك، وميكروباص على خط المعهد.</p></div>' +
+      '<div class="pgrid gplay">' +
+      '<a class="pcard play" href="quiz.html">' +
+        '<span class="pglyph"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8"/><path d="M9.5 2.5h5"/><path d="M12 2.5V4"/></svg></span>' +
+        '<span class="pname">تحدي أسئلة</span>' +
+        '<span class="psub">Timed quiz</span>' +
+        '<span class="pfoot"><span class="pn">١٠ أسئلة · عدّاد · ستريك</span><span class="parrow">العب &#8592;</span></span>' +
+      '</a>' +
+      '<a class="pcard play" href="microbus.html">' +
+        '<span class="pglyph"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="13.5" rx="3"/><path d="M3 10h18"/><path d="M7 17v3M17 17v3"/><path d="M7.5 13.8h.01M16.5 13.8h.01"/></svg></span>' +
+        '<span class="pname">ميكروباص</span>' +
+        '<span class="psub">خط المعهد</span>' +
+        '<span class="pfoot"><span class="pn">دقيقة ونص · إيد واحدة</span><span class="parrow">اركب &#8592;</span></span>' +
+      '</a>' +
+      '</div></div>';
+  }
+
   /* ---------- projects home ---------- */
   function projectsHtml() {
     var total = 0;
@@ -382,7 +402,8 @@
       '<span class="psub">مسار مستقل · حلول خطوة بخطوة</span>' +
       '<span class="pfoot"><span class="pn"><b>' + problems.items.length + '</b> مسألة</span>' +
       '<span class="parrow">افتح &#8592;</span></span></a>' : '';
-    return '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
+    return gamesHtml() +
+      '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
       '<p>' + PROJECT_BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
       '<div class="pgrid">' + cards + '</div>' +
       '<section class="pstandalone" aria-labelledby="standalone-title">' +

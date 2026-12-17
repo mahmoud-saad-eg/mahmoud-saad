@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي أسئلة — Mahmoud Saad</title>
+<meta name="description" content="تحدي أسئلة سريع من بنوك أسئلة Mahmoud Saad: عدّاد لكل سؤال، ستريك، وسكور.">
+<meta name="theme-color" content="#15120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f2b134'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%2315120f' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/games.css?v=1">
+</head>
+<body class="g-quiz">
+
+<header class="gbar">
+  <a class="gback" href="index.html#home">&#8594; المشاريع</a>
+  <span class="gtitle">تحدي أسئلة</span>
+  <span class="gbest" id="bestChip">أعلى <b>0</b></span>
+</header>
+
+<main class="stage">
+
+  <section class="screen" id="s-start">
+    <div class="bigicon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+        <circle cx="32" cy="34" r="22"/>
+        <path d="M32 22v13l9 6"/>
+        <path d="M22 6h20" stroke-width="4"/>
+      </svg>
+    </div>
+    <h1>تحدي أسئلة</h1>
+    <p class="lede">١٠ أسئلة من بنوكك، وكل سؤال ليه عدّاد. كل ما تجاوب أسرع السكور يزيد، والستريك بيدّي بونص. الغلطة بتصفّر الستريك.</p>
+
+    <div class="pick">
+      <span class="picklbl">اختار البنك</span>
+      <div class="bankpick" id="bankPick"></div>
+    </div>
+
+    <button class="cta" id="startBtn">يلا نبدأ</button>
+    <p class="fine">أعلى سكور لكل بنك محفوظ على الجهاز ده.</p>
+  </section>
+
+  <section class="screen" id="s-play" hidden>
+    <div class="hud">
+      <div class="hudnums">
+        <span class="hn"><b id="scoreV">0</b><i>سكور</i></span>
+        <span class="hn streak" id="streakBox"><b id="streakV">0</b><i>ستريك</i></span>
+        <span class="hn qn"><b id="qCountV">١/١٠</b><i>سؤال</i></span>
+        <button class="quit" id="quitBtn" aria-label="اقفل الجولة">&times;</button>
+      </div>
+      <div class="timerrow"><div class="timerbar"><i id="timerFill"></i></div><b id="secV">١٢</b></div>
+    </div>
+
+    <div class="pips" id="pips" aria-hidden="true"></div>
+
+    <article class="qcard">
+      <p class="qtext" id="qText" dir="auto"></p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <section class="screen" id="s-end" hidden>
+    <div class="endhead">
+      <div class="rank" id="rankV">جامد</div>
+      <div class="finalscore"><b id="finalScore">0</b><i>سكور</i></div>
+      <div class="bestline" id="bestLine"></div>
+    </div>
+    <div class="endstats" id="endStats"></div>
+    <div class="reviewwrap">
+      <h2 id="reviewHead">اللي غلطت فيه</h2>
+      <div class="review" id="review"></div>
+    </div>
+    <div class="endbtns">
+      <button class="cta" id="againBtn">تاني</button>
+      <button class="cta ghost" id="changeBtn">غيّر البنك</button>
+    </div>
+    <a class="banklink" id="bankLink" hidden>افتح البنك كامل &#8592;</a>
+  </section>
+
+</main>
+
+<script src="assets/banks.js?v=2"></script>
+<script src="assets/quiz.js?v=1"></script>
+</body>
+</html>
