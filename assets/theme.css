@@ -552,6 +552,20 @@ body.theme-prob footer{border-top-style:dashed}
   .tab{padding:6px 9px!important}
   .tab .tabn{display:none}
 }
+/* phone: all six bank tabs on screen at once, no sideways swiping */
+@media (max-width:520px){
+  .banks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    overflow-x:visible;padding:9px 10px 8px}
+  .tab{width:100%;min-width:0;justify-content:center;gap:0;white-space:nowrap;
+    word-break:keep-all;overflow-wrap:normal;
+    padding:9px 2px!important;font-size:.64rem!important;line-height:1.2;letter-spacing:0;text-align:center}
+  .tab .tabglyph{display:none}
+  .tab .tabn{display:none}
+  .tab:hover{transform:none}
+  /* the two mono-tab themes: keep the labels readable at phone width */
+  body.theme-ele .tab,body.theme-elc .tab{text-transform:none;letter-spacing:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif}
+}
 @media (min-width:560px){
   body.theme-bio .qtext{font-size:1.04rem}
   body.theme-bio .opt{font-size:.9rem}

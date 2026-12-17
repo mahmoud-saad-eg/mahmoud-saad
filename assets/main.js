@@ -320,7 +320,7 @@
         if (audioBtn) { audioBtn.innerHTML = '<span class="aic">!</span> الصوت مش متاح'; }
       });
     }
-    audioEl.src = it.audio;
+    audioEl.src = it.audio + "?v=2";
     audioBtn = btn;
     btn.classList.add("playing");
     btn.innerHTML = '<span class="aic">❚❚</span> وقّف الشرح';
