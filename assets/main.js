@@ -2,6 +2,7 @@
   "use strict";
 
   var BANKS = window.BANKS || [];
+  var PROJECT_BANKS = BANKS.filter(function (b) { return b.key !== "prb"; });
   var byKey = {};
   BANKS.forEach(function (b) { byKey[b.key] = b; });
 
@@ -70,7 +71,7 @@
 
   /* ---------- tabs ---------- */
   function tabsHtml() {
-    return BANKS.map(function (b) {
+    return PROJECT_BANKS.map(function (b) {
       var on = b.key === cur.key;
       return '<button class="tab" data-bank="' + b.key + '" aria-pressed="' + on + '">' +
         '<span class="tabglyph" aria-hidden="true">' + esc(b.glyph) + '</span>' +
@@ -244,7 +245,6 @@
     }
     if (open > 0) h += '<button class="sbtn reset" data-act="stepreset" data-id="' + it.id + '">من الأول</button>';
     h += '<span class="scount">' + arNum(open) + ' / ' + arNum(total) + ' خطوة</span>';
-    if (it.audio) h += '<button class="sbtn audio" data-act="audio" data-id="' + it.id + '"><span class="aic">▶</span> اسمع الشرح</button>';
     return h + '</div>';
   }
   function stepsHtml(it) {
@@ -298,43 +298,6 @@
     if (o.textContent !== String(s.ok)) { o.textContent = s.ok; okEl.classList.remove("bump"); void okEl.offsetWidth; okEl.classList.add("bump"); }
     if (b.textContent !== String(s.bad)) { b.textContent = s.bad; badEl.classList.remove("bump"); void badEl.offsetWidth; badEl.classList.add("bump"); }
     progEl.style.width = s.total ? Math.round(s.done / s.total * 100) + "%" : "0%";
-  }
-
-  /* ---------- audio ---------- */
-  var audioEl = null, audioBtn = null;
-  function audioIdle() {
-    if (audioBtn) {
-      audioBtn.classList.remove("playing");
-      audioBtn.innerHTML = '<span class="aic">▶</span> اسمع الشرح';
-      audioBtn = null;
-    }
-  }
-  function stopAudio() {
-    if (audioEl) { try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {} }
-    audioIdle();
-  }
-  function playAudio(btn, it) {
-    var same = audioBtn === btn && audioEl && !audioEl.paused;
-    stopAudio();
-    if (same) return;
-    if (!audioEl) {
-      audioEl = new Audio();
-      audioEl.preload = "none";
-      audioEl.addEventListener("ended", audioIdle);
-      audioEl.addEventListener("error", function () {
-        if (audioBtn) { audioBtn.innerHTML = '<span class="aic">!</span> الصوت مش متاح'; }
-      });
-    }
-    audioEl.src = it.audio + "?v=2";
-    audioBtn = btn;
-    btn.classList.add("playing");
-    btn.innerHTML = '<span class="aic">❚❚</span> وقّف الشرح';
-    var p = audioEl.play();
-    if (p && p.catch) p.catch(function () {
-      btn.innerHTML = '<span class="aic">!</span> الصوت مش متاح';
-      btn.classList.remove("playing");
-      audioBtn = null;
-    });
   }
 
   /* ---------- step reveal (mutates only the tapped card) ---------- */
@@ -401,8 +364,8 @@
   /* ---------- projects home ---------- */
   function projectsHtml() {
     var total = 0;
-    BANKS.forEach(function (b) { total += b.items.length; });
-    var cards = BANKS.map(function (b) {
+    PROJECT_BANKS.forEach(function (b) { total += b.items.length; });
+    var cards = PROJECT_BANKS.map(function (b) {
       var sub = (b.kicker || "").trim();
       return '<a class="pcard theme-' + b.theme + '" href="#' + b.key + '">' +
         '<span class="pglyph" aria-hidden="true">' + esc(b.glyph) + '</span>' +
@@ -411,14 +374,25 @@
         '<span class="pfoot"><span class="pn"><b>' + b.items.length + '</b> سؤال</span>' +
         '<span class="parrow">افتح &#8592;</span></span></a>';
     }).join("");
+    var problems = byKey.prb;
+    var problemCard = problems ?
+      '<a class="pcard theme-' + problems.theme + ' pstandalone-card" href="#prb">' +
+      '<span class="pglyph" aria-hidden="true">' + esc(problems.glyph) + '</span>' +
+      '<span class="pname">مسائل الإلكترونيات</span>' +
+      '<span class="psub">مسار مستقل · حلول خطوة بخطوة</span>' +
+      '<span class="pfoot"><span class="pn"><b>' + problems.items.length + '</b> مسألة</span>' +
+      '<span class="parrow">افتح &#8592;</span></span></a>' : '';
     return '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
-      '<p>' + BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
-      '<div class="pgrid">' + cards + '</div>';
+      '<p>' + PROJECT_BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
+      '<div class="pgrid">' + cards + '</div>' +
+      '<section class="pstandalone" aria-labelledby="standalone-title">' +
+      '<div class="pstandalone-head"><span class="pk">قسم مستقل</span><h2 id="standalone-title">مسائل الإلكترونيات</h2>' +
+      '<p>قسم منفصل عن المشاريع، يضم ' + (problems ? problems.items.length : 0) + ' مسألة محلولة خطوة بخطوة.</p></div>' +
+      problemCard + '</section>';
   }
 
   function showHome() {
     homeMode = true;
-    stopAudio();
     document.body.className = "theme-bio";
     document.body.setAttribute("data-bank", "home");
     $("#mark").textContent = "MS";
@@ -442,14 +416,14 @@
     homeMode = false;
     projEl.hidden = true;
     projEl.innerHTML = "";
-    banksEl.style.display = "";
+    banksEl.style.display = cur.key === "prb" ? "none" : "";
     if (progWrap) progWrap.style.display = "";
     if (toolsEl) toolsEl.style.display = "";
     heroEl.style.display = "";
     listEl.style.display = "";
     moreBtn.style.display = "";
     footEl.style.display = "";
-    if (homeBtn) homeBtn.hidden = false;
+    if (homeBtn) { homeBtn.hidden = false; homeBtn.textContent = cur.key === "prb" ? "العودة للمشاريع ←" : "المشاريع ←"; }
     var scoreEl = document.querySelector(".score");
     if (scoreEl) scoreEl.style.display = (cur.key === "prb") ? "none" : "";
     document.body.className = "theme-" + cur.theme;
@@ -484,7 +458,6 @@
   function switchTo(k) {
     if (!byKey[k]) k = BANKS[0].key;
     if (cur && cur.key === k && !homeMode) return;
-    stopAudio();
     cur = byKey[k];
     prepare(cur);
     loadSaved(k);
@@ -531,10 +504,6 @@
       allSteps(b); return;
     } else if (act === "stepreset") {
       resetSteps(b); return;
-    } else if (act === "audio") {
-      var ait = itemById(id);
-      if (ait) playAudio(b, ait);
-      return;
     }
     persist(); render();
   });

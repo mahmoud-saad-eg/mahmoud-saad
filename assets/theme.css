@@ -511,8 +511,6 @@ body.theme-prob footer{border-top-style:dashed}
 .sbtn.go:hover{color:#fff;filter:brightness(1.08)}
 .sbtn.all{background:var(--revealBg);border-color:var(--revealRule);color:var(--revealInk)}
 .sbtn.reset{border-style:dashed;color:var(--muted);font-weight:600}
-.sbtn.audio{background:var(--accent2);border-color:var(--accent2);color:#fff}
-.sbtn.audio.playing{background:#8d3311;border-color:#8d3311}
 .sbtn .aic{font-size:.7rem;margin-inline-end:4px}
 .scount{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
 
@@ -602,3 +600,13 @@ body.theme-prob footer{border-top-style:dashed}
   body.theme-bio .qtext{font-size:1.04rem}
   body.theme-bio .opt{font-size:.9rem}
 }
+
+/* Standalone section, clearly outside the projects grid */
+.pstandalone{margin-top:24px;padding:15px;border:1px solid var(--rule2);border-radius:16px;
+  background:var(--explBg)}
+.pstandalone-head{margin-bottom:11px}
+.pstandalone-head .pk{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--accent)}
+.pstandalone-head h2{font-size:1.15rem;margin:3px 0 4px}
+.pstandalone-head p{margin:0;color:var(--ink2);font-size:.8rem}
+.pstandalone-card{max-width:430px;min-height:116px}
+@media (max-width:520px){.pstandalone{margin-top:19px;padding:13px;border-radius:13px}.pstandalone-card{max-width:none}}
