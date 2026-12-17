@@ -9,6 +9,11 @@
   var st = {};      // per bank ui state
   var saved = {};   // per bank {answers, marks, revealed}
   var cur = null;
+  var homeMode = false;
+  var projEl = document.getElementById("projects");
+  var homeBtn = document.getElementById("homebtn");
+  var toolsEl = document.querySelector(".tools");
+  var progWrap = document.querySelector(".progress");
 
   function storageKey(k) { return k === "bio" ? "bme-qb-v2" : "ms-qb-v3-" + k; }
 
@@ -393,7 +398,58 @@
     setScore(tally());
   }
 
+  /* ---------- projects home ---------- */
+  function projectsHtml() {
+    var total = 0;
+    BANKS.forEach(function (b) { total += b.items.length; });
+    var cards = BANKS.map(function (b) {
+      var sub = (b.kicker || "").trim();
+      return '<a class="pcard theme-' + b.theme + '" href="#' + b.key + '">' +
+        '<span class="pglyph" aria-hidden="true">' + esc(b.glyph) + '</span>' +
+        '<span class="pname">' + esc(b.tab) + '</span>' +
+        (sub ? '<span class="psub">' + esc(sub) + '</span>' : '') +
+        '<span class="pfoot"><span class="pn"><b>' + b.items.length + '</b> سؤال</span>' +
+        '<span class="parrow">افتح &#8592;</span></span></a>';
+    }).join("");
+    return '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
+      '<p>' + BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
+      '<div class="pgrid">' + cards + '</div>';
+  }
+
+  function showHome() {
+    homeMode = true;
+    stopAudio();
+    document.body.className = "theme-bio";
+    document.body.setAttribute("data-bank", "home");
+    $("#mark").textContent = "MS";
+    $("#brandSub").textContent = "المشاريع";
+    var scoreEl = document.querySelector(".score");
+    if (scoreEl) scoreEl.style.display = "none";
+    banksEl.style.display = "none";
+    if (progWrap) progWrap.style.display = "none";
+    if (toolsEl) toolsEl.style.display = "none";
+    heroEl.style.display = "none";
+    listEl.style.display = "none";
+    moreBtn.style.display = "none";
+    footEl.style.display = "none";
+    if (homeBtn) homeBtn.hidden = true;
+    projEl.hidden = false;
+    projEl.innerHTML = projectsHtml();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
   function renderAll() {
+    homeMode = false;
+    projEl.hidden = true;
+    projEl.innerHTML = "";
+    banksEl.style.display = "";
+    if (progWrap) progWrap.style.display = "";
+    if (toolsEl) toolsEl.style.display = "";
+    heroEl.style.display = "";
+    listEl.style.display = "";
+    moreBtn.style.display = "";
+    footEl.style.display = "";
+    if (homeBtn) homeBtn.hidden = false;
     var scoreEl = document.querySelector(".score");
     if (scoreEl) scoreEl.style.display = (cur.key === "prb") ? "none" : "";
     document.body.className = "theme-" + cur.theme;
@@ -427,7 +483,7 @@
 
   function switchTo(k) {
     if (!byKey[k]) k = BANKS[0].key;
-    if (cur && cur.key === k) return;
+    if (cur && cur.key === k && !homeMode) return;
     stopAudio();
     cur = byKey[k];
     prepare(cur);
@@ -513,8 +569,13 @@
 
   window.addEventListener("hashchange", function () {
     var k = location.hash.slice(1);
-    if (byKey[k] && (!cur || cur.key !== k)) switchTo(k);
+    if (!k || k === "home") { showHome(); return; }
+    if (byKey[k] && (!cur || cur.key !== k || homeMode)) switchTo(k);
   });
+
+  if (homeBtn) homeBtn.addEventListener("click", function () { location.hash = "home"; });
+  var brandEl = document.querySelector(".brand");
+  if (brandEl) brandEl.addEventListener("click", function () { if (!homeMode) location.hash = "home"; });
 
   /* ---------- boot ---------- */
   if (!BANKS.length) {
@@ -522,9 +583,13 @@
     return;
   }
   var initial = location.hash.slice(1);
-  cur = byKey[initial] || BANKS[0];
-  prepare(cur);
-  loadSaved(cur.key);
-  renderAll();
+  if (!initial || initial === "home") {
+    showHome();
+  } else {
+    cur = byKey[initial] || BANKS[0];
+    prepare(cur);
+    loadSaved(cur.key);
+    renderAll();
+  }
   document.body.classList.add("ready");
 })();
