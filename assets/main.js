@@ -14,12 +14,13 @@
 
   function loadSaved(k) {
     if (saved[k]) return saved[k];
-    var s = { answers: {}, marks: {}, revealed: {} };
+    var s = { answers: {}, marks: {}, revealed: {}, steps: {} };
     try {
       var raw = localStorage.getItem(storageKey(k));
       if (raw) {
         var p = JSON.parse(raw);
         s.answers = p.answers || {}; s.marks = p.marks || {}; s.revealed = p.revealed || {};
+        s.steps = p.steps || {};
       }
     } catch (e) {}
     saved[k] = s;
@@ -35,6 +36,9 @@
         it.hay = [it.q || "", it.ans || "", it.x || ""];
         if (it.opts) it.opts.forEach(function (o) { it.hay.push(o[1]); });
         if (it.ansLines) it.ansLines.forEach(function (l) { it.hay.push(l); });
+        if (it.ans) it.hay.push(it.ans);
+        if (it.note) it.hay.push(it.note);
+        if (it.steps) it.steps.forEach(function (st) { it.hay.push(st.t || ""); (st.l || []).forEach(function (l) { it.hay.push(l); }); });
         it.hay = it.hay.join(" ").toLowerCase();
       });
     }
@@ -209,6 +213,50 @@
     return h;
   }
 
+  /* ---------- problem bank: step-by-step reveal ---------- */
+  function arNum(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+  function itemById(id) {
+    for (var i = 0; i < cur.items.length; i++) if (cur.items[i].id === id) return cur.items[i];
+    return null;
+  }
+  function stepHtml(st, idx) {
+    return '<div class="step">' +
+      '<span class="sdot" aria-hidden="true">' + arNum(idx + 1) + '</span>' +
+      '<div class="sbody">' +
+      (st.t ? '<b class="slabel">' + esc(st.t) + '</b>' : '') +
+      (st.l || []).map(function (line) { return '<p class="eq">' + line + '</p>'; }).join("") +
+      (st.f ? '<a class="figlink" href="' + st.f + '" target="_blank" rel="noopener"><img class="fig" src="' + st.f + '" alt="شكل من خطوات الحل" loading="lazy"></a>' : '') +
+      '</div></div>';
+  }
+  function stepBar(it, open) {
+    var total = it.steps.length, h = '<div class="stepbar">';
+    if (open < total) {
+      h += '<button class="sbtn go" data-act="stepnext" data-id="' + it.id + '">' +
+        (open ? 'الخطوة اللي بعدها' : 'ابدأ الحل خطوة بخطوة') + '</button>';
+      if (open > 0) h += '<button class="sbtn all" data-act="stepall" data-id="' + it.id + '">كل الحل مرة واحدة</button>';
+    }
+    if (open > 0) h += '<button class="sbtn reset" data-act="stepreset" data-id="' + it.id + '">من الأول</button>';
+    h += '<span class="scount">' + arNum(open) + ' / ' + arNum(total) + ' خطوة</span>';
+    if (it.audio) h += '<button class="sbtn audio" data-act="audio" data-id="' + it.id + '"><span class="aic">▶</span> اسمع الشرح</button>';
+    return h + '</div>';
+  }
+  function stepsHtml(it) {
+    var sv = saved[cur.key];
+    var open = sv.steps[it.id] || 0;
+    if (open > it.steps.length) open = it.steps.length;
+    var h = '<p class="qtext">' + esc(it.q) + '</p>' + figHtml(it);
+    if (it.note) h += '<div class="expl small"><span class="lbl">ملاحظة</span>' + esc(it.note) + '</div>';
+    if (it.flag) h += '<div class="flag"><b>⚠ نقطة محتاجة مراجعة</b>' + esc(it.flag) + '</div>';
+    h += '<div class="steps">';
+    for (var i = 0; i < open; i++) h += stepHtml(it.steps[i], i);
+    h += '</div>';
+    h += '<div class="sres"' + (open === it.steps.length ? '' : ' hidden') + '>' +
+      '<span class="lbl">الإجابة</span><b>' + it.ans + '</b></div>';
+    return h + stepBar(it, open);
+  }
+
   function cardHtml(it, i) {
     var sv = saved[cur.key], marked = sv.marks[it.id] ? " marked" : "";
     var head = '<div class="chead">' +
@@ -217,9 +265,11 @@
       '<button class="star" data-act="mark" data-id="' + it.id + '" aria-pressed="' + (!!sv.marks[it.id]) + '" aria-label="علّم للمراجعة">' +
       (sv.marks[it.id] ? "★" : "☆") + '</button></div>';
     var body;
-    if (it.part === "mcq") body = mcqHtml(it);
-    else if (it.part === "tf") body = '<p class="qtext">' + esc(it.q) + '</p>' + tfHtml(it);
-    else if (it.part === "fill") body = fillHtml(it);
+    var kind = it.kind || it.part;
+    if (kind === "mcq") body = mcqHtml(it);
+    else if (kind === "tf") body = '<p class="qtext">' + esc(it.q) + '</p>' + tfHtml(it);
+    else if (kind === "fill") body = fillHtml(it);
+    else if (kind === "steps") body = stepsHtml(it);
     else body = essayHtml(it);
     return '<article class="card' + marked + '" data-id="' + it.id + '" style="--i:' + (i % 12) + '">' + head + body + '</article>';
   }
@@ -245,6 +295,92 @@
     progEl.style.width = s.total ? Math.round(s.done / s.total * 100) + "%" : "0%";
   }
 
+  /* ---------- audio ---------- */
+  var audioEl = null, audioBtn = null;
+  function audioIdle() {
+    if (audioBtn) {
+      audioBtn.classList.remove("playing");
+      audioBtn.innerHTML = '<span class="aic">▶</span> اسمع الشرح';
+      audioBtn = null;
+    }
+  }
+  function stopAudio() {
+    if (audioEl) { try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {} }
+    audioIdle();
+  }
+  function playAudio(btn, it) {
+    var same = audioBtn === btn && audioEl && !audioEl.paused;
+    stopAudio();
+    if (same) return;
+    if (!audioEl) {
+      audioEl = new Audio();
+      audioEl.preload = "none";
+      audioEl.addEventListener("ended", audioIdle);
+      audioEl.addEventListener("error", function () {
+        if (audioBtn) { audioBtn.innerHTML = '<span class="aic">!</span> الصوت مش متاح'; }
+      });
+    }
+    audioEl.src = it.audio;
+    audioBtn = btn;
+    btn.classList.add("playing");
+    btn.innerHTML = '<span class="aic">❚❚</span> وقّف الشرح';
+    var p = audioEl.play();
+    if (p && p.catch) p.catch(function () {
+      btn.innerHTML = '<span class="aic">!</span> الصوت مش متاح';
+      btn.classList.remove("playing");
+      audioBtn = null;
+    });
+  }
+
+  /* ---------- step reveal (mutates only the tapped card) ---------- */
+  function refreshBar(card, it, open) {
+    var bar = card.querySelector(".stepbar");
+    if (bar) bar.outerHTML = stepBar(it, open);
+  }
+  function revealUpTo(card, it, from, to) {
+    var box = card.querySelector(".steps");
+    var html = "";
+    for (var i = from; i < to; i++) html += stepHtml(it.steps[i], i);
+    box.insertAdjacentHTML("beforeend", html);
+  }
+  function advanceStep(btn) {
+    var card = btn.closest(".card"), id = btn.getAttribute("data-id"), it = itemById(id);
+    if (!card || !it) return;
+    var sv = saved[cur.key], open = sv.steps[id] || 0;
+    if (open >= it.steps.length) return;
+    revealUpTo(card, it, open, open + 1);
+    sv.steps[id] = open + 1;
+    persist();
+    refreshBar(card, it, open + 1);
+    if (open + 1 === it.steps.length) {
+      var res = card.querySelector(".sres");
+      if (res) { res.hidden = false; res.classList.add("pop"); }
+    }
+  }
+  function allSteps(btn) {
+    var card = btn.closest(".card"), id = btn.getAttribute("data-id"), it = itemById(id);
+    if (!card || !it) return;
+    var sv = saved[cur.key], open = sv.steps[id] || 0;
+    revealUpTo(card, it, open, it.steps.length);
+    sv.steps[id] = it.steps.length;
+    persist();
+    refreshBar(card, it, it.steps.length);
+    var res = card.querySelector(".sres");
+    if (res) { res.hidden = false; res.classList.add("pop"); }
+  }
+  function resetSteps(btn) {
+    var card = btn.closest(".card"), id = btn.getAttribute("data-id"), it = itemById(id);
+    if (!card || !it) return;
+    var sv = saved[cur.key];
+    var box = card.querySelector(".steps");
+    if (box) box.innerHTML = "";
+    sv.steps[id] = 0;
+    persist();
+    refreshBar(card, it, 0);
+    var res = card.querySelector(".sres");
+    if (res) { res.hidden = true; res.classList.remove("pop"); }
+  }
+
   function render() {
     var s = st[cur.key];
     var items = visible();
@@ -258,11 +394,17 @@
   }
 
   function renderAll() {
+    var scoreEl = document.querySelector(".score");
+    if (scoreEl) scoreEl.style.display = (cur.key === "prb") ? "none" : "";
     document.body.className = "theme-" + cur.theme;
     document.body.setAttribute("data-bank", cur.key);
     $("#mark").textContent = cur.glyph;
     $("#brandSub").textContent = cur.tab;
     banksEl.innerHTML = tabsHtml();
+    var onTab = banksEl.querySelector('.tab[aria-pressed="true"]');
+    if (onTab && onTab.scrollIntoView) {
+      try { onTab.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+    }
     heroEl.innerHTML = heroHtml();
     chipsEl.innerHTML = chipsHtml();
     noteEl.textContent = cur.note;
@@ -279,19 +421,13 @@
   function switchTo(k) {
     if (!byKey[k]) k = BANKS[0].key;
     if (cur && cur.key === k) return;
+    stopAudio();
     cur = byKey[k];
     prepare(cur);
     loadSaved(k);
     if (location.hash.slice(1) !== k) history.replaceState(null, "", "#" + k);
-    var main = document.querySelector("main");
-    main.classList.add("swapping");
-    setTimeout(function () {
-      renderAll();
-      main.classList.remove("swapping");
-      main.classList.add("swapped");
-      setTimeout(function () { main.classList.remove("swapped"); }, 420);
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }, 120);
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   /* ---------- events ---------- */
@@ -326,6 +462,16 @@
       if (sv.answers[id] === svv) delete sv.answers[id]; else sv.answers[id] = svv;
     } else if (act === "reveal") {
       if (sv.revealed[id]) delete sv.revealed[id]; else sv.revealed[id] = true;
+    } else if (act === "stepnext") {
+      advanceStep(b); return;
+    } else if (act === "stepall") {
+      allSteps(b); return;
+    } else if (act === "stepreset") {
+      resetSteps(b); return;
+    } else if (act === "audio") {
+      var ait = itemById(id);
+      if (ait) playAudio(b, ait);
+      return;
     }
     persist(); render();
   });
