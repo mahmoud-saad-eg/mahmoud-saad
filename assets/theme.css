@@ -610,18 +610,3 @@ body.theme-prob footer{border-top-style:dashed}
 .pstandalone-head p{margin:0;color:var(--ink2);font-size:.8rem}
 .pstandalone-card{max-width:430px;min-height:116px}
 @media (max-width:520px){.pstandalone{margin-top:19px;padding:13px;border-radius:13px}.pstandalone-card{max-width:none}}
-/* ================= games band (home) ================= */
-.bandhead{margin:0 0 11px;padding-bottom:11px;border-bottom:1px dashed var(--rule2)}
-.bandhead .pk{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.bandhead h2{font-family:var(--head);font-size:1.5rem;margin:2px 0 3px;line-height:1.2}
-.bandhead p{margin:0;color:var(--ink2);font-size:.82rem}
-.gplay{margin-bottom:24px}
-.pcard.play{background:linear-gradient(160deg,var(--card),var(--optOn));border-color:var(--rule2)}
-.pcard.play .pglyph{background:var(--accent);color:#fff;border-radius:11px}
-.pcard.play .pn{color:var(--accent);font-weight:600;font-family:var(--sans);font-size:.68rem}
-.pcard.play .parrow{font-weight:700}
-.pcard.play:hover{box-shadow:0 12px 26px -18px rgba(0,0,0,.55)}
-.playband{margin:0 0 22px;padding:14px 13px 13px;border-radius:16px;
-  background:linear-gradient(165deg,#fff8ea,#fbf0dc);border:1px solid #ecdcc0}
-.playband .bandhead{border-bottom-color:#e6d3b2}
-.playband .pcard.play{background:#fffdf8}
