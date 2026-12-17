@@ -402,9 +402,16 @@
     $("#brandSub").textContent = cur.tab;
     banksEl.innerHTML = tabsHtml();
     var onTab = banksEl.querySelector('.tab[aria-pressed="true"]');
-    if (onTab && onTab.scrollIntoView) {
-      try { onTab.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+    function centerTab() {
+      if (!onTab || !onTab.offsetWidth) return;
+      var target = onTab.offsetLeft - (banksEl.clientWidth - onTab.offsetWidth) / 2;
+      if (banksEl.scrollLeft >= 0) { banksEl.scrollLeft = target; }
+      else { banksEl.scrollLeft = -target; }
+      if (onTab.scrollIntoView) { try { onTab.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
     }
+    centerTab();
+    setTimeout(centerTab, 60);
+    setTimeout(centerTab, 260);
     heroEl.innerHTML = heroHtml();
     chipsEl.innerHTML = chipsHtml();
     noteEl.textContent = cur.note;
