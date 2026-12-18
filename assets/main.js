@@ -378,7 +378,7 @@
     var problemCard = problems ?
       '<a class="pcard theme-' + problems.theme + ' pstandalone-card" href="#prb">' +
       '<span class="pglyph" aria-hidden="true">' + esc(problems.glyph) + '</span>' +
-      '<span class="pname">مسائل الإلكترونيات</span>' +
+      '<span class="pname">Electronics Problems</span>' +
       '<span class="psub">مسار مستقل · حلول خطوة بخطوة</span>' +
       '<span class="pfoot"><span class="pn"><b>' + problems.items.length + '</b> مسألة</span>' +
       '<span class="parrow">افتح &#8592;</span></span></a>' : '';
@@ -386,7 +386,7 @@
       '<p>' + PROJECT_BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
       '<div class="pgrid">' + cards + '</div>' +
       '<section class="pstandalone" aria-labelledby="standalone-title">' +
-      '<div class="pstandalone-head"><span class="pk">قسم مستقل</span><h2 id="standalone-title">مسائل الإلكترونيات</h2>' +
+      '<div class="pstandalone-head"><span class="pk">قسم مستقل</span><h2 id="standalone-title">Electronics Problems</h2>' +
       '<p>قسم منفصل عن المشاريع، يضم ' + (problems ? problems.items.length : 0) + ' مسألة محلولة خطوة بخطوة.</p></div>' +
       problemCard + '</section>';
   }
