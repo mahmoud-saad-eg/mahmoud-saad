@@ -2,11 +2,11 @@
 window.BANKS=window.BANKS||[];
 window.BANKS.push({
 "key": "prb",
-"tab": "المسائل",
+"tab": "Problems",
 "theme": "prob",
 "glyph": "Ω",
 "kicker": "Problem Bank · Electronics",
-"h1": "مسائل الإلكترونيات — خطوة بخطوة",
+"h1": "Electronics Problems — Step by Step",
 "en": "Electronics — 54 problems, every solution revealed one step at a time",
 "src": "بنك الإلكترونيات (PDF، 28 صفحة) — قسم «3. Solve the following problems»",
 "note": "كل مسألة هنا من الملف الأصلي زي ما هي، والحل بيظهر خطوة خطوة. الأشكال الجوهرية منقولة من الـPDF نفسه. فيه مسائل الورقة كاتبة فيها إجابة تقريبية، وده معلَّم بـ⚠ جنب المسألة.",
