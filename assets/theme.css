@@ -92,14 +92,15 @@ img{max-width:100%}
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
   padding:10px 14px;background:var(--bar);border-bottom:1px solid var(--rule);
   -webkit-backdrop-filter:saturate(120%) blur(12px);backdrop-filter:saturate(120%) blur(12px)}
-.brand{display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer}
-.mark{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--markR);
-  background:var(--markBg);color:var(--markInk);font-family:var(--head);font-weight:700;font-size:1rem}
-.brandtxt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brandtxt b{font-family:var(--head);font-size:.94rem;font-weight:700}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto;overflow:hidden;cursor:pointer}
+.mark{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--markR);
+  background:var(--markBg);color:var(--markInk);font-family:var(--head);font-weight:700;font-size:.95rem}
+.brandtxt{display:flex;flex-direction:column;line-height:1.15;min-width:0;overflow:hidden}
+.brandtxt b{display:block;font-family:var(--head);font-size:.9rem;font-weight:700;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
 .brandtxt i{font-family:var(--mono);font-style:normal;font-size:.6rem;letter-spacing:.1em;
   text-transform:uppercase;color:var(--muted)}
-.score{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+.score{margin-inline-start:auto;flex:0 0 auto;display:flex;gap:6px;align-items:center}
 .chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.02em;padding:4px 9px;border-radius:var(--pillR);
   border:1px solid var(--rule2);background:var(--chipBg);color:var(--muted);white-space:nowrap}
 .chip b{font-size:.78rem}
@@ -302,8 +303,8 @@ footer .src{font-family:var(--mono);font-size:.68rem;direction:ltr;unicode-bidi:
 .sres b{font-family:var(--head);font-size:.97rem;display:inline-block;direction:ltr;text-align:start}
 
 /* ================= projects home ================= */
-.homebtn{margin-inline-start:6px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;
-  font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;padding:5px 10px;border-radius:var(--pillR);
+.homebtn{margin-inline-start:2px;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.02em;padding:5px 8px;border-radius:var(--pillR);
   border:1px solid var(--rule2);background:var(--chipBg);color:var(--ink2);white-space:nowrap}
 .homebtn:hover{background:var(--optHover);border-color:var(--accent2)}
 .homebtn[hidden]{display:none}
