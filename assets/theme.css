@@ -433,8 +433,12 @@ body[data-bank="che"] .tab[aria-pressed="true"]{border-radius:999px}
 body[data-bank="elc"] .kicker::before{content:"◉ "}
 body[data-bank="elc"] .hero h1::after{width:100%;height:1px;border-radius:0;
   background:repeating-linear-gradient(to right,var(--accent2) 0 5px,transparent 5px 10px)}
-body[data-bank="elc"] .card{border-radius:6px;box-shadow:none;border-top:3px solid var(--accent)}
-body[data-bank="elc"] .chead{border-bottom:1px solid var(--rule2)}
+body[data-bank="elc"] .card{border-radius:6px;box-shadow:none;border-top:3px solid var(--accent);
+  padding-top:0}
+body[data-bank="elc"] .chead{margin:0 -15px 11px;padding:7px 15px;background:var(--optBg);
+  border-bottom:1px solid var(--rule2);border-radius:0 0 0 0}
+body[data-bank="elc"] .qn{background:var(--card);border:1px solid var(--rule2);border-radius:3px;
+  padding:1px 5px;font-weight:700}
 body[data-bank="elc"] .badge{background:var(--accent);color:var(--accentInk);border-radius:3px;padding:2px 6px}
 body[data-bank="elc"] .qn::before{content:"#"}
 body[data-bank="elc"] .stats{gap:8px;background:none;border:0;border-radius:0;
