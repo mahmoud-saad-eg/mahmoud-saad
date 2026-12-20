@@ -365,30 +365,26 @@
   function projectsHtml() {
     var total = 0;
     PROJECT_BANKS.forEach(function (b) { total += b.items.length; });
-    var cards = PROJECT_BANKS.map(function (b) {
-      var sub = (b.kicker || "").trim();
-      return '<a class="pcard theme-' + b.theme + '" href="#' + b.key + '">' +
-        '<span class="pglyph" aria-hidden="true">' + esc(b.glyph) + '</span>' +
-        '<span class="pname">' + esc(b.tab) + '</span>' +
-        (sub ? '<span class="psub">' + esc(sub) + '</span>' : '') +
-        '<span class="pfoot"><span class="pn"><b>' + b.items.length + '</b> سؤال</span>' +
-        '<span class="parrow">افتح &#8592;</span></span></a>';
-    }).join("");
-    var problems = byKey.prb;
-    var problemCard = problems ?
-      '<a class="pcard theme-' + problems.theme + ' pstandalone-card" href="#prb">' +
-      '<span class="pglyph" aria-hidden="true">' + esc(problems.glyph) + '</span>' +
-      '<span class="pname">Electronics Problems</span>' +
-      '<span class="psub">مسار مستقل · حلول خطوة بخطوة</span>' +
-      '<span class="pfoot"><span class="pn"><b>' + problems.items.length + '</b> مسألة</span>' +
-      '<span class="parrow">افتح &#8592;</span></span></a>' : '';
-    return '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
-      '<p>' + PROJECT_BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
-      '<div class="pgrid">' + cards + '</div>' +
-      '<section class="pstandalone" aria-labelledby="standalone-title">' +
-      '<div class="pstandalone-head"><span class="pk">قسم مستقل</span><h2 id="standalone-title">Electronics Problems</h2>' +
-      '<p>قسم منفصل عن المشاريع، يضم ' + (problems ? problems.items.length : 0) + ' مسألة محلولة خطوة بخطوة.</p></div>' +
-      problemCard + '</section>';
+     var cards = PROJECT_BANKS.map(function (b) {
+           var sub = (b.kicker || "").trim();
+           return '<a class="pcard theme-' + b.theme + '" href="#' + b.key + '">' +
+                   '<span class="pglyph" aria-hidden="true">' + esc(b.glyph) + '</span>' +
+                   '<span class="pname">' + esc(b.tab) + '</span>' +
+                   (sub ? '<span class="psub">' + esc(sub) + '</span>' : '') +
+                   '<span class="pfoot"><span class="pn"><b>' + b.items.length + '</b> سؤال</span>' +
+                   '<span class="parrow">افتح &#8592;</span></span></a>';
+     }).join("");
+      var problems = byKey.prb;
+      var problemCard = problems ?
+            '<a class="pcard theme-' + problems.theme + '" href="#prb">' +
+            '<span class="pglyph" aria-hidden="true">' + esc(problems.glyph) + '</span>' +
+            '<span class="pname">Electronics Problems</span>' +
+            '<span class="psub">قسم مستقل · حلول خطوة بخطوة</span>' +
+            '<span class="pfoot"><span class="pn"><b>' + problems.items.length + '</b> مسألة</span>' +
+            '<span class="parrow">افتح &#8592;</span></span></a>' : '';
+      return '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
+            '<p>' + PROJECT_BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
+            '<div class="pgrid">' + cards + problemCard + '</div>';
   }
 
   function showHome() {
