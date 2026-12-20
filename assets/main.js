@@ -5,6 +5,7 @@
   var PROJECT_BANKS = BANKS.filter(function (b) { return b.key !== "prb"; });
   var byKey = {};
   BANKS.forEach(function (b) { byKey[b.key] = b; });
+  if (byKey.elc) byKey.prb = byKey.elc;   // old problems link opens the merged Electronics bank
 
   var PAGE = 25;
   var st = {};      // per bank ui state
@@ -374,17 +375,9 @@
                    '<span class="pfoot"><span class="pn"><b>' + b.items.length + '</b> سؤال</span>' +
                    '<span class="parrow">افتح &#8592;</span></span></a>';
      }).join("");
-      var problems = byKey.prb;
-      var problemCard = problems ?
-            '<a class="pcard theme-' + problems.theme + '" href="#prb">' +
-            '<span class="pglyph" aria-hidden="true">' + esc(problems.glyph) + '</span>' +
-            '<span class="pname">Electronics Problems</span>' +
-            '<span class="psub">قسم مستقل · حلول خطوة بخطوة</span>' +
-            '<span class="pfoot"><span class="pn"><b>' + problems.items.length + '</b> مسألة</span>' +
-            '<span class="parrow">افتح &#8592;</span></span></a>' : '';
       return '<div class="phead"><div class="pk">Projects</div><h1>المشاريع</h1>' +
             '<p>' + PROJECT_BANKS.length + ' بنوك أسئلة، ' + total + ' سؤال. اختار بنك وهتلاقي كل حاجة جواه.</p></div>' +
-            '<div class="pgrid">' + cards + problemCard + '</div>';
+            '<div class="pgrid">' + cards + '</div>';
   }
 
   function showHome() {
@@ -412,16 +405,16 @@
     homeMode = false;
     projEl.hidden = true;
     projEl.innerHTML = "";
-    banksEl.style.display = cur.key === "prb" ? "none" : "";
+    banksEl.style.display = "";
     if (progWrap) progWrap.style.display = "";
     if (toolsEl) toolsEl.style.display = "";
     heroEl.style.display = "";
     listEl.style.display = "";
     moreBtn.style.display = "";
     footEl.style.display = "";
-    if (homeBtn) { homeBtn.hidden = false; homeBtn.textContent = cur.key === "prb" ? "العودة للمشاريع ←" : "المشاريع ←"; }
+    if (homeBtn) { homeBtn.hidden = false; homeBtn.textContent = "المشاريع ←"; }
     var scoreEl = document.querySelector(".score");
-    if (scoreEl) scoreEl.style.display = (cur.key === "prb") ? "none" : "";
+    if (scoreEl) scoreEl.style.display = "";
     document.body.className = "theme-" + cur.theme;
     document.body.setAttribute("data-bank", cur.key);
     $("#mark").textContent = cur.glyph;
