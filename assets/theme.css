@@ -356,3 +356,134 @@ footer .src{font-family:var(--mono);font-size:.68rem;direction:ltr;unicode-bidi:
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* =========================================================
+ Per-bank identity — one palette, five hands
+ Same warm paper, same clay accent, same type scale, same
+ questions and grading. What changes per bank: the card
+ shape, the header rule, how the number is set, how the
+ counts are laid out, and the shape of the little marks.
+ ========================================================= */
+
+/* a small rule under every bank title, cut differently per bank */
+.hero h1{position:relative}
+.hero h1::after{content:"";display:block;height:2px;width:46px;margin-top:10px;
+  background:var(--accent);border-radius:2px}
+
+/* ---------- bio · Biomedical Engineering — the clinical chart ---------- */
+body[data-bank="bio"] .kicker::before{content:"▤ "}
+body[data-bank="bio"] .hero h1::after{width:70px;height:3px;background:var(--accent2)}
+body[data-bank="bio"] .card{border-radius:10px;border-top:2px solid var(--accent2)}
+body[data-bank="bio"] .chead{border-bottom:1px dashed var(--rule2)}
+body[data-bank="bio"] .badge{background:var(--accent);color:var(--accentInk);border-radius:3px;
+  padding:3px 7px;letter-spacing:.06em}
+body[data-bank="bio"] .qn{font-variant-numeric:tabular-nums}
+body[data-bank="bio"] .qn::before{content:"№ "}
+body[data-bank="bio"] .stats{border-radius:10px;border-top:2px solid var(--accent)}
+body[data-bank="bio"] .stat b{font-size:1.32rem}
+body[data-bank="bio"] .opt{border-radius:8px}
+body[data-bank="bio"] .opt .k{border-radius:50%}
+body[data-bank="bio"] .chips .chip{border-radius:8px}
+body[data-bank="bio"] .tab[aria-pressed="true"]{border-radius:8px}
+
+/* ---------- ele · Electrical Engineering — the schematic ---------- */
+body[data-bank="ele"] .kicker::before{content:"⌁ "}
+body[data-bank="ele"] .hero h1::after{width:100%;height:0;border-top:1px dashed var(--rule2);
+  border-radius:0;background:none}
+body[data-bank="ele"] .card{border-radius:4px;box-shadow:none;border-inline-start:2px solid var(--accent2)}
+body[data-bank="ele"] .chead{border-bottom:1px dashed var(--rule2)}
+body[data-bank="ele"] .badge{background:transparent;border:1px solid var(--accent2);color:var(--accent2);
+  border-radius:2px;padding:2px 6px}
+body[data-bank="ele"] .qn{width:24px;height:24px;display:grid;place-items:center;
+  border:1px solid var(--rule2);border-radius:50%;font-size:.6rem}
+body[data-bank="ele"] .stats{gap:8px;background:none;border:0;border-radius:0;margin-top:14px}
+body[data-bank="ele"] .stat{background:none;border:1px dashed var(--rule2);border-radius:4px;padding:9px 6px}
+body[data-bank="ele"] .stat b{font-family:var(--mono);font-size:1.05rem;letter-spacing:-.02em}
+body[data-bank="ele"] .stat span{font-family:var(--mono);letter-spacing:.03em}
+body[data-bank="ele"] .opt{border-radius:4px}
+body[data-bank="ele"] .opt .k{border-radius:2px}
+body[data-bank="ele"] .chips .chip{border-radius:4px;font-family:var(--mono);font-size:.72rem}
+body[data-bank="ele"] .search{border-radius:4px}
+body[data-bank="ele"] .btn{border-radius:4px}
+body[data-bank="ele"] .sbtn{border-radius:4px}
+body[data-bank="ele"] .reveal{border-radius:4px}
+body[data-bank="ele"] .tab[aria-pressed="true"]{border-radius:4px}
+
+/* ---------- che · Chemistry — the lab notebook ---------- */
+body[data-bank="che"] .kicker::before{content:"⌬ "}
+body[data-bank="che"] .hero h1{font-style:italic}
+body[data-bank="che"] .hero h1::after{width:34px;height:3px;border-radius:999px}
+body[data-bank="che"] .card{border-radius:20px;box-shadow:none;border-inline-start:3px solid var(--rule2)}
+body[data-bank="che"] .chead{border-bottom:1px dotted var(--rule2)}
+body[data-bank="che"] .badge{background:var(--optOn);color:var(--accent2);border-radius:999px;padding:3px 10px}
+body[data-bank="che"] .qn{border:1px solid var(--rule2);border-radius:999px;padding:1px 8px}
+body[data-bank="che"] .stats{gap:9px;background:none;border:0;border-radius:0}
+body[data-bank="che"] .stat{border:1px solid var(--rule);border-top:2px solid var(--accent);
+  border-radius:12px;background:var(--card)}
+body[data-bank="che"] .stat b{font-family:var(--head);font-style:italic;font-size:1.3rem}
+body[data-bank="che"] .opt{border-radius:14px;border-style:dashed}
+body[data-bank="che"] .opt .k{border:0;background:none;color:var(--accent2);font-weight:700}
+body[data-bank="che"] .chips .chip{border-radius:999px}
+body[data-bank="che"] .chips .chip[aria-pressed="true"]{background:var(--card);color:var(--accent);
+  border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+body[data-bank="che"] .search{border-radius:999px}
+body[data-bank="che"] .tab[aria-pressed="true"]{border-radius:999px}
+
+/* ---------- elc · Electronics — the instrument panel ---------- */
+body[data-bank="elc"] .kicker::before{content:"◉ "}
+body[data-bank="elc"] .hero h1::after{width:100%;height:1px;border-radius:0;
+  background:repeating-linear-gradient(to right,var(--accent2) 0 5px,transparent 5px 10px)}
+body[data-bank="elc"] .card{border-radius:6px;box-shadow:none;border-top:3px solid var(--accent)}
+body[data-bank="elc"] .chead{border-bottom:1px solid var(--rule2)}
+body[data-bank="elc"] .badge{background:var(--accent);color:var(--accentInk);border-radius:3px;padding:2px 6px}
+body[data-bank="elc"] .qn::before{content:"#"}
+body[data-bank="elc"] .stats{gap:8px;background:none;border:0;border-radius:0;
+  padding-top:9px;border-top:1px solid var(--rule2)}
+body[data-bank="elc"] .stat{background:none;border:0;border-inline-start:1px solid var(--rule2);
+  border-radius:0;text-align:start;padding:2px 9px}
+body[data-bank="elc"] .stat b{font-family:var(--mono);font-size:1.1rem}
+body[data-bank="elc"] .stat span{font-family:var(--mono);font-size:.55rem;letter-spacing:.04em}
+body[data-bank="elc"] .opt{border-radius:6px;border-inline-start:3px solid var(--rule2)}
+body[data-bank="elc"] .opt .k{border-radius:3px}
+body[data-bank="elc"] .chips{gap:5px}
+body[data-bank="elc"] .chips .chip{border-radius:5px;font-family:var(--mono);font-size:.7rem}
+body[data-bank="elc"] .sbtn{border-radius:5px;font-family:var(--mono);font-size:.72rem}
+body[data-bank="elc"] .step .sdot{border-radius:5px}
+body[data-bank="elc"] .reveal{border-radius:5px}
+body[data-bank="elc"] .tab[aria-pressed="true"]{border-radius:5px}
+
+/* ---------- dev · Medical Devices — the calibration sheet ---------- */
+body[data-bank="dev"] .kicker::before{content:"✚ "}
+body[data-bank="dev"] .hero h1::after{width:100%;height:5px;border-radius:0;background:none;
+  border-top:1px solid var(--accent2);border-bottom:1px solid var(--accent2)}
+body[data-bank="dev"] .card{border-radius:2px;box-shadow:none;border:1px solid var(--rule2)}
+body[data-bank="dev"] .chead{padding-bottom:7px}
+body[data-bank="dev"] .badge{background:none;border:1px solid var(--rule2);color:var(--muted);border-radius:2px}
+body[data-bank="dev"] .qn{font-variant-numeric:tabular-nums}
+body[data-bank="dev"] .stats{display:grid;grid-template-columns:1fr;gap:0;background:none;border:0;
+  border-radius:0;margin-top:14px}
+body[data-bank="dev"] .stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  min-width:0;text-align:start;background:none;padding:8px 2px;
+  border-bottom:1px dashed var(--rule2)}
+body[data-bank="dev"] .stat b{order:2;font-family:var(--mono);font-size:1rem;line-height:1.2}
+body[data-bank="dev"] .stat span{order:1;margin-top:0}
+body[data-bank="dev"] .opt{border-radius:3px}
+body[data-bank="dev"] .opt .k{border-radius:2px;border-style:dashed}
+body[data-bank="dev"] .chips .chip{border-radius:3px}
+body[data-bank="dev"] .search{border-radius:3px}
+body[data-bank="dev"] .tab[aria-pressed="true"]{border-radius:3px}
+
+/* ---------- home grid — same family, five marks ---------- */
+body[data-bank="home"] .pcard{border-radius:14px}
+body[data-bank="home"] .pcard.theme-bio{border-top:2px solid var(--accent2)}
+body[data-bank="home"] .pcard.theme-bio .pglyph{border:1px solid var(--accent2);border-radius:10px;background:none}
+body[data-bank="home"] .pcard.theme-ele{border-radius:6px;border-top:1px dashed var(--accent2)}
+body[data-bank="home"] .pcard.theme-ele .pglyph{border-radius:4px;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+body[data-bank="home"] .pcard.theme-che{border-radius:22px;border-top:3px double var(--accent2)}
+body[data-bank="home"] .pcard.theme-che .pglyph{border-radius:50%}
+body[data-bank="home"] .pcard.theme-elc{border-radius:10px;border-top:3px solid var(--accent)}
+body[data-bank="home"] .pcard.theme-elc .pglyph{border-radius:0;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+body[data-bank="home"] .pcard.theme-dev{border-radius:3px;border-top:2px solid var(--rule2)}
+body[data-bank="home"] .pcard.theme-dev .pglyph{background:none;border:1px dashed var(--rule2);border-radius:2px}
