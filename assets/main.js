@@ -134,7 +134,7 @@
     var sv = saved[cur.key], sel = sv.answers[it.id];
     return '<div class="opts">' + it.opts.map(function (o) {
       var cls = "opt";
-      if (sel) { if (o[0] === it.ans) cls += " correct"; else if (o[0] === sel) cls += " wrong"; }
+      if (sel && it.ans) { if (o[0] === it.ans) cls += " correct"; else if (o[0] === sel) cls += " wrong"; }
       return '<button class="' + cls + '" data-act="pick" data-id="' + it.id + '" data-k="' + o[0] + '" aria-pressed="' + (sel === o[0]) + '">' +
         '<span class="k">' + o[0] + '</span><span class="t">' + esc(o[1]) + '</span></button>';
     }).join("") + '</div>';
@@ -151,6 +151,11 @@
 
   function mcqHtml(it) {
     var sv = saved[cur.key], sel = sv.answers[it.id];
+    if (!it.ans) {
+      /* item kept from a file that has no answer key: record the pick, never grade it */
+      return '<p class="qtext">' + esc(it.q) + '</p>' + figHtml(it) + optsHtml(it) +
+        (sel ? '<div class="verdict none"><b>اختيارك اتسجل</b> <span class="en">(' + esc(optText(it, sel)) + ')</span> — السؤال ده مفيش ليه مفتاح إجابة في الملف، فمش بيتصحح.</div>' : '');
+    }
     var h = '<p class="qtext">' + esc(it.q) + '</p>' + figHtml(it) + optsHtml(it);
     if (sel) {
       var ok = sel === it.ans;
@@ -283,7 +288,8 @@
   function tally() {
     var sv = saved[cur.key], ok = 0, bad = 0, done = 0, total = 0;
     cur.items.forEach(function (it) {
-      if (it.part !== "mcq" && it.part !== "tf" && it.part !== "fill") return;
+      if (it.part !== "mcq" && it.part !== "tf" && it.part !== "fill" && it.part !== "match") return;
+      if (!it.ans) return;   /* no key in the source file: kept as practice, not scored */
       total++;
       var a = sv.answers[it.id];
       if (!a) return;
