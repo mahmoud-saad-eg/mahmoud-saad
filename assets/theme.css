@@ -338,6 +338,10 @@ footer .src{font-family:var(--mono);font-size:.68rem;direction:ltr;unicode-bidi:
   .phead h1{font-size:2rem}
 }
 @media (max-width:520px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .brand{grid-column:1;min-width:0}
+  .homebtn{grid-column:2;margin-inline-start:0}
+  .score{grid-column:1 / -1;margin-inline-start:0;justify-content:flex-start}
   .hero h1{font-size:1.45rem}
   .brandtxt i{display:none}
   .tab{padding:6px 9px!important}
