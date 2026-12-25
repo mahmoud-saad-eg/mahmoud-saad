@@ -28,7 +28,7 @@
   BANKS.forEach(function (b) { byKey[b.key] = b; });
   if (byKey.elc) byKey.prb = byKey.elc;   // old problems link opens the merged Electronics bank
 
-  var PAGE = 25;
+  var PAGE = Number.MAX_SAFE_INTEGER; // render every question immediately
   var st = {};      // per bank ui state
   var saved = {};   // per bank {answers, marks, revealed}
   var cur = null;
