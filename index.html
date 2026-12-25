@@ -11,6 +11,48 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231c1a17'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fbf9f4' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/theme.css?v=15">
+<style id="manual-theme-styles">
+:root[data-theme-choice="light"],body[data-theme-choice="light"]{
+  color-scheme:light;
+  --bg:#f3eee3;--bar:rgba(243,238,227,.94);--bar2:rgba(243,238,227,.9);
+  --card:#faf6ed;--cardMarked:#f7efdc;--ink:#2b2620;--ink2:#4a4339;--muted:#6f6555;
+  --rule:#e5dccb;--rule2:#d7cab3;--accent:#96552f;--accentInk:#fbf6ec;
+  --accent2:#6f4326;--accent2Ink:#fbf6ec;
+  --ok:#4a6b46;--okInk:#33502f;--okBg:#edf0e2;--okRule:#c3cfb2;
+  --bad:#963c33;--badInk:#6d2620;--badBg:#f7e9e4;--badRule:#dfc3ba;
+  --optBg:#f7f2e7;--optHover:#fcf8f0;--optOn:#eee3cf;
+  --explBg:#f1ebdd;--noteBg:#f7efda;--noteInk:#6b5225;--noteRule:#e5d4ae;
+  --flagBg:#f8eee0;--flagInk:#7a4a1e;--flagRule:#e2c49e;
+  --revealBg:#f0e6d3;--revealInk:#8b4d2a;--revealRule:#dcc8a8;
+  --badgeBg:#efe6d4;--glyphBg:#efe6d4;--chipBg:transparent;
+  --markBg:#2b2620;--markInk:#f3eee3;
+  --shadow:0 1px 2px rgba(74,54,32,.05),0 12px 26px -20px rgba(74,54,32,.5);
+  --focusRing:0 0 0 3px rgba(150,85,47,.16);
+}
+:root[data-theme-choice="dark"],body[data-theme-choice="dark"]{
+  color-scheme:dark;
+  --bg:#1b1915;--bar:rgba(27,25,21,.94);--bar2:rgba(27,25,21,.9);
+  --card:#232019;--cardMarked:#2b2519;--ink:#e9e2d4;--ink2:#cbc3b4;--muted:#9c9280;
+  --rule:#35302a;--rule2:#463f36;--accent:#d18f63;--accentInk:#1b1915;
+  --accent2:#c8a97e;--accent2Ink:#1b1915;
+  --ok:#8dbb8a;--okInk:#d8ecd6;--okBg:#232b20;--okRule:#3f5540;
+  --bad:#e09187;--badInk:#f3d6d1;--badBg:#2c2020;--badRule:#5c3a36;
+  --optBg:#201d18;--optHover:#272319;--optOn:#2e281d;
+  --explBg:#221f19;--noteBg:#242019;--noteInk:#e2c58f;--noteRule:#453a29;
+  --flagBg:#2a2118;--flagInk:#e8c69a;--flagRule:#4d3d29;
+  --revealBg:#2a2419;--revealInk:#e0a87c;--revealRule:#4a3d2c;
+  --badgeBg:#2e2921;--glyphBg:#2e2921;--chipBg:transparent;
+  --markBg:#e9e2d4;--markInk:#1b1915;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 12px 26px -20px rgba(0,0,0,.7);
+  --focusRing:0 0 0 3px rgba(209,143,99,.22);
+}
+.theme-toggle-row{display:flex;justify-content:flex-end;padding:5px 14px 0;background:var(--bar2)}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;
+  padding:5px 11px;border:1px solid var(--rule2);border-radius:999px;background:var(--card);
+  color:var(--ink2);font:600 .78rem var(--sans);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent2)}
+.theme-toggle:focus-visible{outline:0;box-shadow:var(--focusRing)}
+</style>
 </head>
 <body class="theme-bio" data-bank="bio">
 
@@ -65,5 +107,44 @@
 <script src="assets/banks.js?v=7"></script>
 <script src="assets/prob.js?v=5"></script>
 <script src="assets/main.js?v=12"></script>
+<script>
+(function(){
+  const key='mahmoud-saad-theme-choice';
+  const root=document.documentElement;
+  const body=document.body;
+  const media=window.matchMedia('(prefers-color-scheme: dark)');
+  let saved=null;
+  try{const value=localStorage.getItem(key);if(value==='dark'||value==='light')saved=value;}catch(e){}
+  const row=document.createElement('div');
+  row.className='theme-toggle-row';
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='theme-toggle';
+  button.id='themeToggle';
+  button.setAttribute('aria-pressed','false');
+  row.appendChild(button);
+  const topbar=document.querySelector('.topbar');
+  if(topbar)topbar.insertAdjacentElement('afterend',row);
+  function paintLabel(choice){
+    const dark=(choice|| (media.matches?'dark':'light'))==='dark';
+    button.textContent=dark?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';
+    button.setAttribute('aria-pressed',String(dark));
+    button.setAttribute('aria-label',dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن');
+  }
+  function apply(choice,save){
+    saved=choice;
+    root.dataset.themeChoice=choice;
+    body.dataset.themeChoice=choice;
+    if(save){try{localStorage.setItem(key,choice);}catch(e){}}
+    paintLabel(choice);
+  }
+  if(saved)apply(saved,false);else paintLabel(null);
+  button.addEventListener('click',function(){
+    const current=(saved||(media.matches?'dark':'light'));
+    apply(current==='dark'?'light':'dark',true);
+  });
+  if(media.addEventListener)media.addEventListener('change',function(){if(!saved)paintLabel(null);});
+})();
+</script>
 </body>
 </html>
