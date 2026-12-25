@@ -3,6 +3,27 @@
 
   var BANKS = window.BANKS || [];
   var PROJECT_BANKS = BANKS.filter(function (b) { return b.key !== "prb"; });
+
+  /* ---------- exam dates: cards and tabs follow exam order ---------- */
+  var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; });
+  }
+  function examLabel(iso) {
+    if (!iso) return "";
+    var p = String(iso).split("-");
+    if (p.length !== 3) return "";
+    var d = parseInt(p[2], 10), m = parseInt(p[1], 10);
+    if (!(d > 0 && d < 32 && m > 0 && m < 13)) return "";
+    return arNum(d) + " " + AR_MONTHS[m - 1];
+  }
+  (function orderByExam() {
+    var dated = [], undated = [];
+    PROJECT_BANKS.forEach(function (b) { (b.exam ? dated : undated).push(b); });
+    dated.sort(function (a, b) { return a.exam < b.exam ? -1 : a.exam > b.exam ? 1 : 0; });
+    PROJECT_BANKS.length = 0;
+    Array.prototype.push.apply(PROJECT_BANKS, undated.concat(dated));
+  })();
   var byKey = {};
   BANKS.forEach(function (b) { byKey[b.key] = b; });
   if (byKey.elc) byKey.prb = byKey.elc;   // old problems link opens the merged Electronics bank
@@ -374,9 +395,12 @@
     PROJECT_BANKS.forEach(function (b) { total += b.items.length; });
      var cards = PROJECT_BANKS.map(function (b) {
            var sub = (b.kicker || "").trim();
-           return '<a class="pcard theme-' + b.theme + '" href="#' + b.key + '">' +
+           var dt = examLabel(b.exam);
+           return '<a class="pcard theme-' + b.theme + '" href="#' + b.key + '"' +
+                   (b.exam ? ' data-exam="' + esc(b.exam) + '"' : '') + '>' +
                    '<span class="pglyph" aria-hidden="true">' + esc(b.glyph) + '</span>' +
-                   '<span class="pname">' + esc(b.tab) + '</span>' +
+                   '<span class="prow"><span class="pname">' + esc(b.tab) + '</span>' +
+                   (dt ? '<span class="pexam" title="تاريخ الامتحان">' + esc(dt) + '</span>' : '') + '</span>' +
                    (sub ? '<span class="psub">' + esc(sub) + '</span>' : '') +
                    '<span class="pfoot"><span class="pn"><b>' + b.items.length + '</b> سؤال</span>' +
                    '<span class="parrow">افتح &#8592;</span></span></a>';
