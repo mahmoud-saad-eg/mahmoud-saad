@@ -211,6 +211,7 @@
     var sv = saved[cur.key], open = sv.revealed[it.id], mark = sv.answers[it.id];
     var gap = open ? '<span class="gap filled">' + esc(it.ans) + '</span>' : '<span class="gap">________</span>';
     var h = '<div class="blankfill">' + esc(it.q).replace(/____/g, gap) + '</div>' +
+      (it.cue ? '<p class="imgnote fill-cue" dir="rtl"><strong>كلمة سر:</strong> ' + esc(it.cue) + '</p>' : '') +
       '<button class="reveal" data-act="reveal" data-id="' + it.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
       (open ? "إخفاء الإجابة" : "إظهار الإجابة") + '</button>';
     if (open) {
