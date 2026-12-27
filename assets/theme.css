@@ -533,3 +533,17 @@ body[data-bank="home"] .pcard.theme-dev{border-radius:3px;border-top:2px solid v
 body[data-bank="home"] .pcard.theme-dev .pglyph{background:none;border:1px dashed var(--rule2);border-radius:2px}
 body[data-bank="home"] .pcard.theme-nut{border-radius:4px;border-top:4px solid var(--accent2)}
 body[data-bank="home"] .pcard.theme-nut .pglyph{border-radius:2px;background:none;border:2px solid var(--accent2)}
+
+/* ---------- typed answers: fill-in and essay ---------- */
+.ansbox{display:flex;gap:8px;margin:10px 0 9px;align-items:stretch}
+.ansbox.col{flex-direction:column}
+.ansinput{flex:1 1 auto;min-width:0;font:inherit;font-size:.86rem;line-height:1.5;padding:10px 11px;
+  border-radius:var(--inputR);background:var(--card);color:var(--ink);border:1px solid var(--rule2)}
+.ansinput::placeholder{color:var(--muted)}
+.ansinput:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px var(--rule)}
+textarea.ansinput{display:block;width:100%;min-height:74px;resize:vertical}
+.ansbox .submit{flex:0 0 auto;padding:10px 14px;border-radius:var(--inputR);border:1px solid var(--accent2);
+  background:var(--accent);color:var(--accentInk);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.ansbox.col .submit{width:100%}
+.ansbox .submit:hover{filter:brightness(1.05)}
+.verdict.none{color:var(--muted)}

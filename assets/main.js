@@ -42,13 +42,13 @@
 
   function loadSaved(k) {
     if (saved[k]) return saved[k];
-    var s = { answers: {}, marks: {}, revealed: {}, steps: {} };
+    var s = { answers: {}, marks: {}, revealed: {}, steps: {}, typed: {}, graded: {} };
     try {
       var raw = localStorage.getItem(storageKey(k));
       if (raw) {
         var p = JSON.parse(raw);
         s.answers = p.answers || {}; s.marks = p.marks || {}; s.revealed = p.revealed || {};
-        s.steps = p.steps || {};
+        s.steps = p.steps || {}; s.typed = p.typed || {}; s.graded = p.graded || {};
       }
     } catch (e) {}
     saved[k] = s;
@@ -144,7 +144,7 @@
     if (!it.figs) return "";
     return it.figs.map(function (f) {
       return '<a class="figlink" href="' + f + '" target="_blank" rel="noopener">' +
-        '<img class="fig" src="' + f + '" alt="معادلات السؤال من الملف الأصلي" loading="lazy"></a>';
+        '<img class="fig" src="' + f + '" alt="' + esc(it.figAlt || "معادلات السؤال من الملف الأصلي") + '" loading="lazy"></a>';
     }).join("");
   }
   function optText(it, k) {
@@ -207,12 +207,86 @@
     return h;
   }
 
+  /* ---------- typed answers: normalise, then compare ---------- */
+  function foldDigits(s) {
+    return s.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) {
+      var base = c >= "\u06F0" ? 0x06F0 : 0x0660;
+      return String(c.charCodeAt(0) - base);
+    });
+  }
+  function normAns(s) {
+    s = foldDigits(String(s || "").toLowerCase());
+    s = s.replace(/[\u064B-\u0655\u0670\u0640]/g, "");
+    s = s.replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+         .replace(/[\u0649\u0626]/g, "\u064A")
+         .replace(/\u0624/g, "\u0648")
+         .replace(/\u0629/g, "\u0647")
+         .replace(/\u0621/g, "");
+    s = s.replace(/&/g, " and ").replace(/\+/g, " and ");
+    s = s.replace(/[^a-z0-9\u0600-\u06FF\s]/g, " ");
+    return s.replace(/\s+/g, " ").trim();
+  }
+  function toks(s) { return s ? s.split(" ") : []; }
+  function stripArt(t) {
+    if (t.length > 3 && t.slice(0, 2) === "\u0627\u0644") return t.slice(2);
+    if (t === "the" || t === "a" || t === "an") return "";
+    return t;
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[n];
+  }
+  function answerVariants(ans) {
+    var raw = String(ans || ""), out = [raw, raw.replace(/\([^)]*\)/g, " ")];
+    raw.split(/\s*(?:\/|\||\bor\b|\u060C|\u061B)\s*/).forEach(function (p) { if (p.trim()) out.push(p); });
+    return out.map(normAns).filter(function (v) { return v; });
+  }
+  function fillMatch(typed, ans) {
+    var t = normAns(typed);
+    if (!t) return false;
+    var tt = toks(t).map(stripArt).join(" ").trim();
+    var setT = toks(tt).sort().join(" ");
+    var vs = answerVariants(ans);
+    for (var i = 0; i < vs.length; i++) {
+      var vt = toks(vs[i]).map(stripArt).join(" ").trim();
+      if (!vt) continue;
+      if (t === vs[i] || tt === vt) return true;
+      if (setT === toks(vt).sort().join(" ")) return true;
+      var L = Math.max(tt.length, vt.length);
+      var tol = L <= 6 ? 1 : L <= 14 ? 2 : 3;
+      if (lev(tt, vt) <= tol) return true;
+    }
+    return false;
+  }
+
   function fillHtml(it) {
     var sv = saved[cur.key], open = sv.revealed[it.id], mark = sv.answers[it.id];
+    var graded = !!sv.graded[it.id], typed = sv.typed[it.id] || "";
     var gap = open ? '<span class="gap filled">' + esc(it.ans) + '</span>' : '<span class="gap">________</span>';
     var cue = it.cue ? ' <bdi class="fill-cue" dir="ltr">(<strong>' + esc(it.cue) + '</strong>)</bdi>' : '';
     var h = '<div class="blankfill">' + esc(it.q).replace(/____/g, function () { return gap + cue; }) + '</div>' +
-      '<button class="reveal" data-act="reveal" data-id="' + it.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<div class="ansbox">' +
+      '<input class="ansinput" type="text" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"' +
+      ' enterkeyhint="done" placeholder="اكتب إجابتك هنا" value="' + esc(typed) + '" data-typed="' + it.id + '">' +
+      '<button class="submit" data-act="grade" data-id="' + it.id + '">صحّح</button></div>';
+    if (graded) {
+      h += mark === "ok"
+        ? '<div class="verdict ok"><b>✓ إجابة صح</b> <span class="en">' + esc(it.ans) + '</span></div>'
+        : '<div class="verdict no"><b>✗ مش مطابقة للإجابة النموذجية</b> <span class="en">شوف الإجابة تحت — ولو إجابتك صح بمصطلح تاني علّم نفسك</span></div>';
+    }
+    h += '<button class="reveal" data-act="reveal" data-id="' + it.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
       (open ? "إخفاء الإجابة" : "إظهار الإجابة") + '</button>';
     if (open) {
       h += extraHtml(it) +
@@ -225,16 +299,22 @@
   }
 
   function essayHtml(it) {
-    var sv = saved[cur.key], open = sv.revealed[it.id];
+    var sv = saved[cur.key], open = sv.revealed[it.id], mark = sv.answers[it.id];
+    var graded = !!sv.graded[it.id], typed = sv.typed[it.id] || "";
     var h = '<p class="qtext">' + esc(it.q) + '</p>' +
-      '<button class="reveal" data-act="reveal" data-id="' + it.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
-      (open ? "إخفاء الإجابة" : "إظهار الإجابة") + '</button>';
+      '<div class="ansbox col">' +
+      '<textarea class="ansinput" dir="auto" rows="3" placeholder="اكتب إجابتك هنا" data-typed="' + it.id + '">' + esc(typed) + '</textarea>' +
+      (open ? "" : '<button class="submit" data-act="grade" data-id="' + it.id + '">شوف الإجابة النموذجية</button>') + '</div>' +
+      (open ? '<button class="reveal" data-act="reveal" data-id="' + it.id + '" aria-expanded="true">إخفاء الإجابة</button>' : '');
     if (open) {
       h += '<div class="answerwrap">';
       if (it.ansLines && it.ansLines.length) {
         h += '<div class="answer"><span class="lbl">الإجابة</span>' +
           it.ansLines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join("") + '</div>';
+      } else if (it.ans) {
+        h += '<div class="answer"><span class="lbl">الإجابة</span><p>' + esc(it.ans) + '</p></div>';
       }
+      if (it.figs) h += figHtml(it);
       if (it.imgNote) h += '<p class="imgnote">' + esc(it.imgNote) + '</p>';
       if (it.pages) {
         h += '<div class="pages">' + it.pages.map(function (p) {
@@ -243,6 +323,13 @@
       }
       if (it.arNote) h += '<p class="imgnote">النسخة العربية من الإجابة موجودة في صفحات الملف الأصلية اللي تحت.</p>';
       h += '</div>';
+      if (graded) {
+        h += '<div class="verdict none"><b>قارن إجابتك بالإجابة النموذجية فوق</b> <span class="en">المقالي مش بيتصحح أوتوماتيك — علّم نفسك</span></div>';
+      }
+      h += '<div class="selfrow">' +
+        '<button class="selfbtn yes" data-act="self" data-id="' + it.id + '" data-v="ok" aria-pressed="' + (mark === "ok") + '">✓ عرفتها</button>' +
+        '<button class="selfbtn nope" data-act="self" data-id="' + it.id + '" data-v="no" aria-pressed="' + (mark === "no") + '">✗ غلطت فيها</button>' +
+        '</div>';
     }
     return h;
   }
@@ -520,6 +607,14 @@
     } else if (act === "self") {
       var svv = b.getAttribute("data-v");
       if (sv.answers[id] === svv) delete sv.answers[id]; else sv.answers[id] = svv;
+    } else if (act === "grade") {
+      var card = b.closest(".card");
+      var field = card ? card.querySelector("[data-typed]") : null;
+      var item = itemById(id);
+      sv.typed[id] = field ? field.value : "";
+      sv.graded[id] = true;
+      sv.revealed[id] = true;
+      if (item && item.part === "fill" && item.ans) sv.answers[id] = fillMatch(sv.typed[id], item.ans) ? "ok" : "no";
     } else if (act === "reveal") {
       if (sv.revealed[id]) delete sv.revealed[id]; else sv.revealed[id] = true;
     } else if (act === "stepnext") {
@@ -530,6 +625,26 @@
       resetSteps(b); return;
     }
     persist(); render();
+  });
+
+  var saveTmr = null;
+  function persistSoon() {
+    clearTimeout(saveTmr);
+    saveTmr = setTimeout(persist, 350);
+  }
+  listEl.addEventListener("input", function (e) {
+    var f = e.target.closest("[data-typed]");
+    if (!f) return;
+    saved[cur.key].typed[f.getAttribute("data-typed")] = f.value;
+    persistSoon();
+  });
+  listEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.shiftKey) return;
+    var f = e.target.closest("[data-typed]");
+    if (!f || f.tagName === "TEXTAREA") return;
+    var card = f.closest(".card");
+    var btn = card ? card.querySelector('[data-act="grade"]') : null;
+    if (btn) { e.preventDefault(); btn.click(); }
   });
 
   var qEl = $("#q"), tmr = null;
@@ -556,7 +671,7 @@
   moreBtn.addEventListener("click", function () { st[cur.key].shown += PAGE; render(); });
   $("#reset").addEventListener("click", function () {
     if (!confirm("أمسح كل إجاباتك ودرجاتك وعلامات المراجعة في البنك ده؟")) return;
-    saved[cur.key] = { answers: {}, marks: {}, revealed: {} };
+    saved[cur.key] = { answers: {}, marks: {}, revealed: {}, steps: {}, typed: {}, graded: {} };
     persist(); render();
   });
 
