@@ -301,7 +301,10 @@
   function essayHtml(it) {
     var sv = saved[cur.key], open = sv.revealed[it.id], mark = sv.answers[it.id];
     var graded = !!sv.graded[it.id], typed = sv.typed[it.id] || "";
-    var h = '<p class="qtext">' + esc(it.q) + '</p>' +
+    /* the figure belongs to the question itself: always visible, right under the
+       question text, never behind the reveal. Only the model answer stays hidden. */
+    var h = '<p class="qtext">' + esc(it.q) + '</p>' + figHtml(it) +
+      (it.figs && it.imgNote ? '<p class="imgnote">' + esc(it.imgNote) + '</p>' : '') +
       '<div class="ansbox col">' +
       '<textarea class="ansinput" dir="auto" rows="3" placeholder="اكتب إجابتك هنا" data-typed="' + it.id + '">' + esc(typed) + '</textarea>' +
       (open ? "" : '<button class="submit" data-act="grade" data-id="' + it.id + '">شوف الإجابة النموذجية</button>') + '</div>' +
@@ -314,8 +317,7 @@
       } else if (it.ans) {
         h += '<div class="answer"><span class="lbl">الإجابة</span><p>' + esc(it.ans) + '</p></div>';
       }
-      if (it.figs) h += figHtml(it);
-      if (it.imgNote) h += '<p class="imgnote">' + esc(it.imgNote) + '</p>';
+      if (!it.figs && it.imgNote) h += '<p class="imgnote">' + esc(it.imgNote) + '</p>';
       if (it.pages) {
         h += '<div class="pages">' + it.pages.map(function (p) {
           return '<a href="' + p + '" target="_blank" rel="noopener"><img src="' + p + '" alt="صفحة من الملف الأصلي" loading="lazy"></a>';
