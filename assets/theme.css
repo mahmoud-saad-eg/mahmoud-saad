@@ -547,39 +547,3 @@ textarea.ansinput{display:block;width:100%;min-height:74px;resize:vertical}
 .ansbox.col .submit{width:100%}
 .ansbox .submit:hover{filter:brightness(1.05)}
 .verdict.none{color:var(--muted)}
-
-/* ---------- meq · Medical Equipment — the exam paper ---------- */
-body[data-bank="meq"] .kicker::before{content:"\25A3 "}
-body[data-bank="meq"] .hero h1::after{background:none;border-top:2px solid var(--accent2);height:0;width:76px;border-radius:0}
-body[data-bank="meq"] .card{border-radius:0;box-shadow:none;border:1px solid var(--rule2);
-  border-inline-start:3px solid var(--accent2)}
-body[data-bank="meq"] .card.marked{background:var(--cardMarked);border-color:var(--accent2)}
-body[data-bank="meq"] .chead{border-bottom:1px dashed var(--rule2);padding-bottom:7px}
-body[data-bank="meq"] .badge{border-radius:0;background:none;border:1px solid var(--rule2);
-  color:var(--accent2);letter-spacing:.11em;padding:2px 7px}
-body[data-bank="meq"] .qn{background:var(--badgeBg);border:1px solid var(--rule2);border-radius:0;
-  padding:1px 6px;color:var(--ink2);letter-spacing:.04em}
-body[data-bank="meq"] .stats{border-radius:0;border:1px solid var(--rule2);background:var(--rule2);gap:1px}
-body[data-bank="meq"] .stat{background:var(--card);border-radius:0}
-body[data-bank="meq"] .stat b{font-family:var(--mono)}
-body[data-bank="meq"] .stat span{letter-spacing:.02em}
-/* options as a two-column answer sheet: hairline cells instead of separate pills */
-body[data-bank="meq"] .opts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule2);
-  border:1px solid var(--rule2);border-radius:0;direction:ltr}
-body[data-bank="meq"] .opt{border:0;border-radius:0;background:var(--optBg);padding:10px 11px}
-body[data-bank="meq"] .opt .k{border-radius:0;border:1px solid var(--rule2);background:var(--card);
-  font-family:var(--mono);color:var(--accent2)}
-body[data-bank="meq"] .opt[aria-pressed="true"]{background:var(--optOn)}
-body[data-bank="meq"] .opt.correct{background:var(--okBg)}
-body[data-bank="meq"] .opt.wrong{background:var(--badBg)}
-body[data-bank="meq"] .opt.correct .k{color:var(--ok);border-color:var(--okRule);background:var(--card)}
-body[data-bank="meq"] .opt.wrong .k{color:var(--bad);border-color:var(--badRule);background:var(--card)}
-@media (max-width:560px){body[data-bank="meq"] .opts{grid-template-columns:1fr}}
-body[data-bank="meq"] .tfbtn,body[data-bank="meq"] .reveal,body[data-bank="meq"] .btn,
-body[data-bank="meq"] .search,body[data-bank="meq"] .chips .chip,
-body[data-bank="meq"] .tab[aria-pressed="true"],body[data-bank="meq"] .ansinput,
-body[data-bank="meq"] .expl,body[data-bank="meq"] .verdict,body[data-bank="meq"] .flag,
-body[data-bank="meq"] .answerwrap,body[data-bank="meq"] .selfbtn{border-radius:0}
-body[data-bank="home"] .pcard.theme-meq{border-radius:0;border-top:2px solid var(--accent2);
-  border-inline-start:2px solid var(--accent2)}
-body[data-bank="home"] .pcard.theme-meq .pglyph{border-radius:0;background:none;border:3px double var(--accent2)}
