@@ -83,7 +83,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var listEl = $("#list"), countEl = $("#count"), moreBtn = $("#more"),
       progEl = $("#prog"), okEl = $("#okChip"), badEl = $("#badChip"), rateEl = $("#rateChip"),
-      noteEl = $("#note"), chipsEl = $("#partChips"), heroEl = $("#hero"),
+      chipsEl = $("#partChips"), heroEl = $("#hero"),
       footEl = $("#foot"), banksEl = $("#banks");
 
   function esc(s) {
@@ -564,7 +564,6 @@
     setTimeout(centerTab, 260);
     heroEl.innerHTML = heroHtml();
     chipsEl.innerHTML = chipsHtml();
-    noteEl.textContent = cur.note;
     footEl.innerHTML = '<b>Prepared by Mahmoud Saad</b><br>المصدر: <span class="src">' + esc(cur.src) + '</span><br>' +
       'الأسئلة منقولة زي ما هي من ملفات الدكتور، والموقع شغّال أوفلاين بعد أول تحميل.';
     var s = st[cur.key];
