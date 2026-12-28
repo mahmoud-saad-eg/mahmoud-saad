@@ -38,7 +38,14 @@
   var toolsEl = document.querySelector(".tools");
   var progWrap = document.querySelector(".progress");
 
-  function storageKey(k) { return k === "bio" ? "bme-qb-v2" : "ms-qb-v3-" + k; }
+  function storageKey(k) {
+    /* Electronics was rewritten on 2026-12-28 (stems blanked out): its old saved
+       answers would pre-mark the new questions, so this bank starts on a new key.
+       The other five banks keep their progress. */
+    if (k === "bio") return "bme-qb-v2";
+    if (k === "elc") return "ms-qb-v4-elc";
+    return "ms-qb-v3-" + k;
+  }
 
   function loadSaved(k) {
     if (saved[k]) return saved[k];
