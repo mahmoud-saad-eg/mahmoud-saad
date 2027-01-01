@@ -172,6 +172,10 @@
   "n": 7,
   "q": "Vs = 15 V and R1 = 680 Ω, R2 = 820 Ω and R3 = 1 kΩ in series connection. Find I(t) and draw the circuit.",
   "ans": "R<sub>T</sub> = 2.5 kΩ، I = 6 mA",
+  "figs": [
+   "assets/figs/prb-7.png"
+  ],
+  "figAlt": "دايرة السؤال ٧: مصدر Vs = 15 V مع ثلاث مقاومات على التوالي R1 = 680 Ω و R2 = 820 Ω و R3 = 1 kΩ",
   "steps": [
    {
     "t": "المقاومة الكلية (توالي)",
@@ -195,6 +199,10 @@
   "n": 8,
   "q": "Vs = 15 V and R1 = 680 Ω, R2 = 820 Ω and R3 = 1 kΩ in parallel connection. Find I(t) and draw the circuit.",
   "ans": "R<sub>T</sub> ≈ 271 Ω، I ≈ 55 mA",
+  "figs": [
+   "assets/figs/prb-8.png"
+  ],
+  "figAlt": "دايرة السؤال ٨: مصدر Vs = 15 V مع ثلاث مقاومات على التوازي R1 = 680 Ω و R2 = 820 Ω و R3 = 1 kΩ",
   "steps": [
    {
     "t": "المقاومة الكلية (توازي)",
